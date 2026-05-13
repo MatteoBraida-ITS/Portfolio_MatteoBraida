@@ -107,13 +107,14 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 ### Skills Section
 
 - Background: `--color-sections` (same as hero, visual continuity; theme-aware)
-- **Card**: `.skills-card` with `--color-emerald` background, 3px black border, `--shadow-md`, **no border-radius** (sharp corners per Figma)
-- **Title**: "Skills" (`data-text="Skills"`) with same double-layer 3D text effect — violet front + yellow `::before` offset. Uses `isolation: isolate` on the title to prevent `z-index: -1` from pushing the pseudo-element behind the card background
-- **Grid**: `.skills-grid` — `grid-template-columns: repeat(3, 1fr)`, `gap: var(--space-3)`. Desktop: `repeat(4, 1fr)` — 2 rows of 4. `.skills-card` gets `max-width: 1280px; margin-inline: auto` on desktop
-- **Skill items**: square cards (`aspect-ratio: 1`) with cream bg, border, shadow, hover lift effect
-- **Icons**: 6 via Devicon CDN (`<i>` tags), 2 via inline SVG (SQL = database cylinder, REST API = double-arrow) since Devicon doesn't have those
-- **Skills list**: HTML, CSS, JS, Node.js, React, Docker, SQL, REST API
-- Figma source: `https://www.figma.com/design/hQFWN7ULDcFzq02b3YfqFZ/Untitled?node-id=68-2`
+- **Title**: "Skills" (`data-text="Skills"`) with same double-layer 3D text effect — violet front + yellow `::before` offset. `isolation: isolate` on title. `margin-bottom: --space-8`
+- **Layout**: `.skills-inner` (`max-width: 1280px; margin-inline: auto`) → 3 `.skills-row` elements separated by `border-bottom: 2px solid var(--color-skillSections)`
+- **Groups**: Frontend (HTML, CSS, JS, React) / Backend (Node.js, SQL, REST API) / Tools (Docker)
+- **Row structure**: `.skills-row-label` (uppercase, `--font-reserve`, `0.75rem`, `letter-spacing: 0.1em`, color `--color-tagline`) + `.skills-tags` (flex wrap of `.skill-tag`)
+- **Tags** (`.skill-tag`): `inline-flex`, `--color-white` bg, border, `--shadow-sm`, `border-radius: var(--radius-sm)`, hover lift. Icon at `1.5rem`, label in `--font-reserve` weight 600
+- **Icons**: Devicon `<i>` tags for HTML/CSS/JS/React/Node.js/Docker; inline SVG for SQL (cylinder) and REST API (double arrow)
+- **Desktop**: `.skills-row` switches to `flex-direction: row; align-items: center; gap: --space-8`. Label gets `min-width: 90px; text-align: right` — label left, tags right
+- **Token**: `--color-skillSections: #000000` (light) / `#ffffff` (dark) — controls row divider color, theme-aware
 
 ### Contact Section
 
@@ -268,7 +269,7 @@ The project structure exists but all visual implementation is being redone. Trea
 | 3 | Restyle header + nav + drawer (neo-brutalist) | Done |
 | 4 | Hero section with rotating starburst SVG (GSAP) | Done (starburst on mobile, desktop 2-col layout with photo frame + sparkle, CTA buttons removed — nav links replace them) |
 | 5 | Projects section with cards | Done (carousel snap scroll, scrollable desc, 2 coming soon cards) |
-| 6 | Skills section | Done |
+| 6 | Skills section | Done (reworked to labeled tag rows: Frontend/Backend/Tools) |
 | 7 | About section with timeline | Done (no timeline — bio card + education card, 2/3+1/3 desktop split) |
 | 8 | Contact section | Done (card layout, 3D title, button icons, pop animation — styled per Penpot) |
 | 9 | Footer | Done |
@@ -287,7 +288,7 @@ The project structure exists but all visual implementation is being redone. Trea
 - **Design tool migration**: now using Penpot MCP server for new designs (contact section onwards). Figma references remain for older sections (hero, projects, skills)
 - **Grid line color**: currently `black` (high contrast, neo-brutalist). Could tone down to `rgba(0,0,0,0.06)` for subtlety — developer's call
 - **Button hover press animation**: `.btn` and `.contact-btn` still need `@media (hover: hover)` wrapping to avoid stuck hover state on touch devices — deferred to accessibility pass.
-- **New tokens added**: `--color-chartreuse: #7acc00` (sparkle fill), `--color-lime: #00ff19` (currently used for sparkle — may consolidate with chartreuse), `--color-sections` (theme-aware bg for hero/skills/footer: `#dcebfe` light / `#20294b` dark), `--color-tagline` (hero tagline text: `#000` light / `#ffffff` dark)
+- **New tokens added**: `--color-chartreuse: #7acc00` (sparkle fill), `--color-lime: #00ff19` (currently used for sparkle — may consolidate with chartreuse), `--color-sections` (theme-aware bg for hero/skills/footer: `#dcebfe` light / `#20294b` dark), `--color-tagline` (hero tagline text: `#000` light / `#ffffff` dark), `--color-skillSections` (skills row dividers: `#000000` light / `#ffffff` dark)
 
 ## Learning Priority
 

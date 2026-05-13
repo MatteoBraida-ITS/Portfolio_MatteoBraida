@@ -7,6 +7,7 @@
   --color-white: #ffffff;
   --color-sections: #dcebfe;
   --color-tagline: #000;
+  --color-skillSections: #000000;
 
   /* Colors — accent */
   --color-yellow: #ffec00;
@@ -72,4 +73,5 @@
   --color-sections: #20294b;
   --color-tagline: #ffffff;
   --color-ink: #f0ece0;
+  --color-skillSections: #ffffff;
 }
