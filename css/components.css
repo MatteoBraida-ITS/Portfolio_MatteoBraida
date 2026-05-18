@@ -142,6 +142,8 @@ header button span {
   display: flex;
   flex-direction: column;
   min-height: 80vh;
+  max-width: 1280px;
+  margin-inline: auto;
   padding: var(--space-16) var(--space-4);
   position: relative;
 }
@@ -266,7 +268,7 @@ header button span {
 
 #about {
   background-color: var(--color-bg);
-  padding: var(--space-8) var(--space-4) var(--space-12);
+  padding-inline: var(--space-4);
   border-bottom: var(--border);
   scroll-margin-top: 120px;
 }
@@ -370,6 +372,8 @@ header button span {
   -webkit-text-stroke: 2px var(--color-black);
   paint-order: stroke fill;
   position: relative;
+  max-width: 1280px;
+  margin-inline: auto;
   margin-bottom: var(--space-6);
 }
 
@@ -549,7 +553,7 @@ header button span {
 
 #skills {
   background-color: var(--color-bg);
-  padding: var(--space-8) var(--space-4);
+  padding-inline: var(--space-4);
   border-bottom: var(--border);
   scroll-margin-top: 120px;
 }
@@ -601,7 +605,7 @@ header button span {
 .skills-row-label {
   font-family: var(--font-reserve);
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: 2rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--color-tagline);
@@ -649,7 +653,7 @@ header button span {
 
 #contact {
   background-color: var(--color-sections);
-  padding: var(--space-8) var(--space-4);
+  padding-inline: var(--space-4);
   overflow-x: hidden;
   scroll-margin-top: 120px;
 }
@@ -696,11 +700,11 @@ header button span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--space-24);
+  width: fit-content;
   gap: var(--space-2);
-  font-family: var(--font-display);
+  font-family: var(--font-reserve);
   font-weight: 400;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   padding: var(--space-3) var(--space-4);
   color: var(--color-black);
   border: 1px solid var(--color-black);

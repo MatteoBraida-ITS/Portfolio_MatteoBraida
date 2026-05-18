@@ -66,7 +66,7 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 #### Hero Desktop Layout (`@media (min-width: 1024px)`)
 
-- `.hero-inner` switches to `display: grid; grid-template-columns: 1fr 1fr`
+- `.hero-inner` has `max-width: 1280px; margin-inline: auto; padding: var(--space-16) var(--space-4)` (base style). On desktop it switches to `display: grid; grid-template-columns: 1fr 1fr`
 - **Left column** (`.hero-left`): `display: none` on mobile, `display: flex` on desktop
   - `.hero-photo-wrap`: `position: relative; width: 100%; max-width: 340px` — sizing context for photo + sparkle
   - `.hero-photo`: `aspect-ratio: 3/4`, `--color-steel` bg placeholder, `border`, `--shadow-lg`, `overflow: hidden` (clips future photo)
@@ -79,7 +79,7 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 - **No timeline** — career change context (driver/warehouse → dev) makes a timeline look sparse; two cards is cleaner
 - **Background**: `--color-bg` (differentiates from `--color-sections` used by hero/skills/footer)
 - **Title**: "Chi sono" with double-layer 3D text effect — coral front + teal `::before` offset. `data-text="Chi sono"` (capital C)
-- **Layout**: `.about-inner` (`max-width: 1280px; margin-inline: auto`) → `.about-grid` (flex column mobile, flex row desktop)
+- **Layout**: `#about` sets only `padding-inline: var(--space-4)` — vertical spacing comes from the global `section { padding-block: var(--space-20) }` in `layout.css`. `.about-inner` (`max-width: 1280px; margin-inline: auto`) → `.about-grid` (flex column mobile, flex row desktop)
 - **Bio card** (`.about-bio`): `--color-yellow` bg, border, `--shadow-md`, `flex: 2` on desktop. Body text in `--font-body`, `line-height: 1.7`
 - **Education card** (`.about-edu`): `--color-teal` bg, border, `--shadow-md`, `flex: 1` on desktop. Contains heading "Formazione", divider, ITS program name + "in corso" date
 - **Desktop**: `flex-direction: row; align-items: flex-start` on `.about-grid` — `flex-start` prevents edu card from stretching to bio card height
@@ -93,7 +93,8 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
   - `.project-slide`: `flex: 0 0 100%`, `min-width: 0` (prevents text from expanding slide), `scroll-snap-align: start`
   - `padding-bottom` and `padding-right` on carousel to prevent `overflow: auto` from clipping card shadows
 - **Desktop layout** (`@media (min-width: 1024px)`): carousel overrides to `display: grid; grid-template-columns: repeat(3, 1fr); overflow-x: visible; scroll-snap-type: none` — all 3 slides visible side by side. `max-width: 1280px; margin-inline: auto` on both carousel and section title
-  - **Important**: these desktop overrides must live in a `@media` block placed **after** all base section styles in `components.css` — earlier media query rules lose to later base rules of equal specificity
+  - Section title also has `max-width: 1280px; margin-inline: auto` in the base styles (mobile too)
+  - **Important**: desktop grid overrides must live in a `@media` block placed **after** all base section styles in `components.css` — earlier media query rules lose to later base rules of equal specificity
 - **Card structure**: `.project-stack` (outer border + shadow + radius + overflow) → `.project-card` (background + padding) inside
 - Project card contains: `.project-card-header` (name + GitHub SVG link), `<hr class="project-divider">`, `.project-desc`
 - **`.project-desc`**: `max-height: 100px`, `overflow-y: auto`, custom black scrollbar via `::-webkit-scrollbar` + `scrollbar-color` (Firefox)
@@ -110,10 +111,11 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 - **Title**: "Skills" (`data-text="Skills"`) with same double-layer 3D text effect — violet front + yellow `::before` offset. `isolation: isolate` on title. `margin-bottom: --space-8`
 - **Layout**: `.skills-inner` (`max-width: 1280px; margin-inline: auto`) → 3 `.skills-row` elements separated by `border-bottom: 2px solid var(--color-skillSections)`
 - **Groups**: Frontend (HTML, CSS, JS, React) / Backend (Node.js, SQL, REST API) / Tools (Docker)
-- **Row structure**: `.skills-row-label` (uppercase, `--font-reserve`, `0.75rem`, `letter-spacing: 0.1em`, color `--color-tagline`) + `.skills-tags` (flex wrap of `.skill-tag`)
+- **Row structure**: `.skills-row-label` (uppercase, `--font-reserve`, `2rem`, `letter-spacing: 0.1em`, color `--color-tagline`) + `.skills-tags` (flex wrap of `.skill-tag`)
 - **Tags** (`.skill-tag`): `inline-flex`, `--color-white` bg, border, `--shadow-sm`, `border-radius: var(--radius-sm)`, hover lift. Icon at `1.5rem`, label in `--font-reserve` weight 600
 - **Icons**: Devicon `<i>` tags for HTML/CSS/JS/React/Node.js/Docker; inline SVG for SQL (cylinder) and REST API (double arrow)
 - **Desktop**: `.skills-row` switches to `flex-direction: row; align-items: center; gap: --space-8`. Label gets `min-width: 90px; text-align: right` — label left, tags right
+- `#skills` sets only `padding-inline: var(--space-4)` — vertical spacing from global rule
 - **Token**: `--color-skillSections: #000000` (light) / `#ffffff` (dark) — controls row divider color, theme-aware
 
 ### Contact Section
@@ -126,6 +128,7 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 - **Button icons**: inline SVGs (`.contact-icon`, 1em sized, `fill="currentColor"`) from Simple Icons — Gmail envelope, GitHub octocat, LinkedIn logo. `gap: var(--space-2)` between icon and text
 - **Links**: `mailto:braida97@gmail.com`, GitHub profile URL set, LinkedIn href empty (TBD)
 - **GSAP animation**: ScrollTrigger-based pop effect. `gsap.fromTo()` with `scale: 0, opacity: 0` → `scale: 1, opacity: 1`, `ease: "back.out(2)"` for bounce overshoot, `stagger: 0.15`, trigger at `top 80%`
+- `#contact` sets only `padding-inline: var(--space-4)` — vertical spacing from global rule
 - `overflow-x: hidden` on `#contact` (in `components.css`) to prevent scrollbars during animation — moved from `body` to avoid clipping absolutely-positioned decorative elements in other sections
 - Penpot source: "Component 6" board in Page 1
 
@@ -185,10 +188,15 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
   ```
 - `aria-label="Toggle dark mode"` on the button
 
+### Section Spacing
+
+- `layout.css`: `section { padding-block: var(--space-20) }` (6rem) — global vertical breathing room for all sections
+- Individual sections set only `padding-inline: var(--space-4)` (horizontal gutters) and let the global rule handle vertical spacing
+- Exception: `.hero-inner` manages its own padding (`var(--space-16) var(--space-4)`) since the hero uses `min-height: 80vh` and has its own inner wrapper
+
 ### Anchor Scroll Offset
 
 - All sections have `scroll-margin-top: 120px` to prevent the sticky header from covering section titles on anchor navigation
-- Value is per-section (not on `section` globally) because sections have different backgrounds and override `padding` individually
 
 ### Footer
 
