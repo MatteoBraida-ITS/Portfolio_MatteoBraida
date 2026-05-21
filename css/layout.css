@@ -1,7 +1,7 @@
 .container {
   max-width: 100%;
-  padding: var(--space-4);
-  margin: 0 auto;
+  padding: var(--space-2);
+  margin: 0;
 }
 
 .navBtn-container {

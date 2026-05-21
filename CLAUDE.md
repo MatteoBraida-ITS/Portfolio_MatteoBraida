@@ -60,30 +60,19 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
   - `aria-hidden="true"` (decorative)
   - GSAP selector: `.hero-name-wrap .hero-starburst` (targets only the mobile one) — `rotation: 360, duration: 40, repeat: -1, ease: "none"`
 - Tagline: "Cerco la precisione in ogni riga. Non sempre ci riesco, ma ci metto tutto me stesso!" — wrapped in `#hero-tagline` flex div, centered; color uses `--color-tagline` (`#000` light / `#ffffff` dark)
+- **Bio card** (`.hero-bio`): yellow bg (`--color-yellow`), border, `--shadow-md`, `max-width: 450px`, `color: #000`. Body text in `--font-body`, `line-height: 1.7`. Sits below tagline in `.hero-right`
 - Background: `--color-sections` (`#dcebfe` light / `#20294b` dark), `border-bottom: var(--border)`
 - Figma source: `https://www.figma.com/design/hQFWN7ULDcFzq02b3YfqFZ/Untitled?node-id=44-3`
 - Local reference: `assets/design/figma/Mockup_Mobile.png`
 
 #### Hero Desktop Layout (`@media (min-width: 1024px)`)
 
-- `.hero-inner` has `max-width: 1280px; margin-inline: auto; padding: var(--space-16) var(--space-4)` (base style). On desktop it switches to `display: grid; grid-template-columns: 1fr 1fr`
-- **Left column** (`.hero-left`): `display: none` on mobile, `display: flex` on desktop
+- `.hero-inner` has `max-width: 1280px; margin-inline: auto; padding: var(--space-16) var(--space-4)` (base style). On desktop it switches to `flex-direction: row` (stays flexbox, no grid)
+- **Left column** (`.hero-left`): `display: none` on mobile, `display: flex` on desktop. `min-width: 340px` prevents shrinking
   - `.hero-photo-wrap`: `position: relative; width: 100%; max-width: 340px` — sizing context for photo + sparkle
   - `.hero-photo`: `aspect-ratio: 3/4`, `--color-steel` bg placeholder, `border`, `--shadow-lg`, `overflow: hidden` (clips future photo)
   - `.hero-sparkle`: 4-pointed sparkle SVG (`--color-lime`, black stroke), `position: absolute; top: 0; left: 0; transform: translate(-50%, -50%) rotate(20deg)` — centers the sparkle exactly on the frame's upper-left corner. Does NOT rotate (GSAP targets only `.hero-name-wrap .hero-starburst`)
-- **Right column** (`.hero-right`): `display: flex; flex-direction: column; gap: var(--space-8)` — contains `.hero-name-wrap` + `#hero-tagline`
-
-### About Section
-
-- Placed between Hero and Projects in page order
-- **No timeline** — career change context (driver/warehouse → dev) makes a timeline look sparse; two cards is cleaner
-- **Background**: `--color-bg` (differentiates from `--color-sections` used by hero/skills/footer)
-- **Title**: "Chi sono" with double-layer 3D text effect — coral front + teal `::before` offset. `data-text="Chi sono"` (capital C)
-- **Layout**: `#about` sets only `padding-inline: var(--space-4)` — vertical spacing comes from the global `section { padding-block: var(--space-20) }` in `layout.css`. `.about-inner` (`max-width: 1280px; margin-inline: auto`) → `.about-grid` (flex column mobile, flex row desktop)
-- **Bio card** (`.about-bio`): `--color-yellow` bg, border, `--shadow-md`, `flex: 2` on desktop. Body text in `--font-body`, `line-height: 1.7`
-- **Education card** (`.about-edu`): `--color-teal` bg, border, `--shadow-md`, `flex: 1` on desktop. Contains heading "Formazione", divider, ITS program name + "in corso" date
-- **Desktop**: `flex-direction: row; align-items: flex-start` on `.about-grid` — `flex-start` prevents edu card from stretching to bio card height
-- **Nav link**: "Chi sono" added as 2nd nav item (`href="#about"`). Nav `nth-child` colors updated to 5 items: Home=yellow, Chi sono=coral, Progetti=steel, Skills=emerald, Contatti=blue
+- **Right column** (`.hero-right`): `display: flex; flex-direction: column; gap: var(--space-8)` — contains `.hero-name-wrap` + `#hero-tagline` + `.hero-bio`
 
 ### Projects Section
 
@@ -134,7 +123,7 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 ### Graph Paper Grid
 
-- **Class**: `.has-grid` — applied to all sections (`#hero`, `#projects`, `#skills`, `#contact`) and `footer`
+- **Class**: `.has-grid` — applied to `<body>` (covers full page including gaps around floating header), plus all sections (`#hero`, `#projects`, `#skills`, `#contact`) and `footer`
 - **CSS**: `::before` pseudo-element with `position: absolute; inset: 0; z-index: -1; pointer-events: none`
   - Grid via two `linear-gradient` layers: horizontal + vertical lines, `black` color, 1px wide, `background-size: 30px 30px`
   - Position driven by CSS custom property `--grid-pos` (default `0 0`)
@@ -165,17 +154,18 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 ### Header / Dark Mode Button
 
+- **Floating card style**: `background-color: var(--color-bg)`, `border: var(--border)`, `box-shadow: 4px 8px 0`, `position: sticky`, `top: var(--space-8)`, `margin: 0 var(--space-4)` — detached from viewport edges, card-like appearance
 - **HTML structure**: `.header-brand` > `.header-logo` (logo only) + `.header-links` (nav + buttons container)
-- **Mobile**: nav hidden (`display: none`), hamburger + dark mode buttons visible
+- **Logo** (`.logo`): `6rem`, rotated `-15deg`, `translateY(15px)` to overflow header top and bottom equally. `line-height: 0` collapses its contribution to header height. `display: inline-block` (required for transform on `<a>`). Yellow with black text-stroke and text-shadow
+- **Header contact button** (`.header-contact-btn`): `<a href="mailto:...">` in `.navBtn-container`, styled alongside header buttons. Placed before the dark mode toggle
+- **Nav links** (4 items): Home, Progetti, Skills, Contatti — plain text on desktop (no card styling, no borders, no backgrounds). Font: `--font-reserve`, weight 700, color `--color-ink` (theme-aware)
+- **Mobile**: nav hidden (`display: none`), hamburger + dark mode + contact buttons visible
 - **Desktop** (`@media (min-width: 1024px)`):
   - Nav shown inline (`display: flex; position: static`) — resets all drawer styles
   - Nav `ul` switches to `flex-direction: row`
-  - Nav links styled as neo-brutalist buttons: `border`, `--shadow-sm`, `border-radius: var(--radius-sm)`, `transition`
-  - Colors by `nth-child` (5 items): Home=`--color-yellow`, Chi sono=`--color-coral`, Progetti=`--color-steel`, Skills=`--color-emerald`, Contatti=`--color-blue`
-  - Hover press animation via `@media (hover: hover)` nested inside desktop breakpoint: `translate(3px, 3px) + box-shadow: none`
-  - `.header-brand`: `display: flex; flex: 1; justify-content: center; gap: var(--space-8)` — centers logo+nav in available space, `--space-8` keeps elements grouped without excess spread
+  - `.header-brand`: `display: flex; flex: 1; justify-content: center; gap: var(--space-8)`
   - `#menu-button`: `display: none`
-  - **Drawer bleed fix**: resize listener in `main.js` removes `.is-open` from `navbar` and resets `bottoneMenu` aria when viewport ≥ 1024px — prevents drawer from staying open after resizing from mobile to desktop
+  - **Drawer bleed fix**: resize listener in `main.js` removes `.is-open` from `navbar` and resets `bottoneMenu` aria when viewport ≥ 1024px
 - **`header button` base**: 40×40px, yellow bg, `var(--border)`, `var(--shadow-sm)`, `transition: transform, box-shadow` (CSS handles all animations — no GSAP)
 - **`#darkMode-Btn`**: `color: #000` pinned; `:active` for mobile tap; `:hover` inside `@media (hover: hover)` for desktop
 - **Sun icon** (`id="sun"`, `viewBox="0 0 512 512"`) — shown in light mode
@@ -220,7 +210,7 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 | Avatar | Placeholder for now, real photo added when site is finished |
 | Projects at launch | 1 real + 2 "Coming soon" styled cards |
 | Skills | HTML, CSS, JS, Node.js, React, Docker, SQL, REST API — implemented with Devicon + inline SVGs |
-| Contact | Direct mailto, GitHub, LinkedIn — buttons with inline SVG icons, flat row layout, GSAP pop-in animation |
+| Contact | Direct mailto, GitHub, LinkedIn — buttons with inline SVG icons, flat row layout, GSAP pop-in animation. Also mailto button in header |
 | Real addresses/links | Developer inserts these during implementation |
 | Mobile menu v1 | **Side drawer** from right |
 
@@ -274,11 +264,11 @@ The project structure exists but all visual implementation is being redone. Trea
 | 0 | Dark mode (toggle button, CSS token swap, localStorage + OS preference) | Done |
 | 1 | Update tokens.css with neo-brutalist design tokens | Done |
 | 2 | Revise base typography and global styles | Done |
-| 3 | Restyle header + nav + drawer (neo-brutalist) | Done |
+| 3 | Restyle header + nav + drawer (neo-brutalist) | Done (restyled as floating card, oversized rotated logo, plain text nav links, contact mailto button added) |
 | 4 | Hero section with rotating starburst SVG (GSAP) | Done (starburst on mobile, desktop 2-col layout with photo frame + sparkle, CTA buttons removed — nav links replace them) |
 | 5 | Projects section with cards | Done (carousel snap scroll, scrollable desc, 2 coming soon cards) |
 | 6 | Skills section | Done (reworked to labeled tag rows: Frontend/Backend/Tools) |
-| 7 | About section with timeline | Done (no timeline — bio card + education card, 2/3+1/3 desktop split) |
+| 7 | About section | Done (removed — bio moved to hero section as `.hero-bio` card, education card dropped) |
 | 8 | Contact section | Done (card layout, 3D title, button icons, pop animation — styled per Penpot) |
 | 9 | Footer | Done |
 | 10 | Responsive desktop adaptation | Done (container max-width 1280px, header gap `--space-8`, projects 3-col grid, skills 4-col grid, contact buttons row) |
