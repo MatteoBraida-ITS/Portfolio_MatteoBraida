@@ -95,25 +95,7 @@ gsap.to(".hero-name-wrap .hero-starburst", {
   transformOrigin: "50% 50%",
 });
 
-// ── Contact Slide-in ──
-
 gsap.registerPlugin(ScrollTrigger, TextPlugin);
-
-gsap.fromTo(
-  ".contact-btn",
-  { scale: 0, opacity: 0 },
-  {
-    scale: 1,
-    opacity: 1,
-    duration: 0.5,
-    ease: "back.out(2)",
-    stagger: 0.15,
-    scrollTrigger: {
-      trigger: "#contact",
-      start: "top 80%",
-    },
-  },
-);
 
 // ── GitHub Languages ──
 

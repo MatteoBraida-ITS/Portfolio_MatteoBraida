@@ -653,99 +653,6 @@ header button span {
   height: 1.5rem;
 }
 
-/* ── Contact ── */
-
-#contact {
-  padding-inline: var(--space-4);
-  overflow-x: hidden;
-  scroll-margin-top: 120px;
-}
-
-.contact-card {
-  background-color: #0267c1;
-  border: 5px solid var(--color-black);
-  box-shadow: 4px 8px 0 var(--color-black);
-  padding: var(--space-12) var(--space-4) var(--space-8);
-}
-
-#contact .section-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 8vw, 2.5rem);
-  text-align: center;
-  color: #99e1d9;
-  -webkit-text-stroke: 1px var(--color-black);
-  paint-order: stroke fill;
-  position: relative;
-  isolation: isolate;
-  margin-bottom: var(--space-6);
-}
-
-#contact .section-title::before {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  color: var(--color-black);
-  -webkit-text-stroke: 0;
-  transform: translate(3px, 0);
-  z-index: -1;
-}
-
-.contact-links {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  justify-content: center;
-  align-items: center;
-}
-
-.contact-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  gap: var(--space-2);
-  font-family: var(--font-reserve);
-  font-weight: 400;
-  font-size: 1rem;
-  padding: var(--space-3) var(--space-4);
-  color: var(--color-black);
-  border: 1px solid var(--color-black);
-  box-shadow: 2px 4px 0 var(--color-black);
-  text-decoration: none;
-  border-radius: 10px;
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.contact-btn:hover {
-  transform: translate(1px, 2px);
-  box-shadow: 1px 2px 0 var(--color-black);
-}
-
-.contact-btn:active {
-  transform: translate(2px, 4px);
-  box-shadow: none;
-}
-
-.contact-icon {
-  width: 1em;
-  height: 1em;
-  flex-shrink: 0;
-}
-
-.contact-btn:nth-child(1) {
-  background-color: #c3f73a;
-}
-
-.contact-btn:nth-child(2) {
-  background-color: #93032e;
-}
-
-.contact-btn:nth-child(3) {
-  background-color: #f4743b;
-}
 
 /* ── Footer ── */
 
@@ -922,14 +829,4 @@ footer p {
     text-align: right;
   }
 
-  .contact-card {
-    max-width: 1280px;
-    margin-inline: auto;
-  }
-
-  .contact-links {
-    flex-direction: row;
-    justify-content: center;
-    gap: var(--space-16);
-  }
 }

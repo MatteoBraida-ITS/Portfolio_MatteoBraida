@@ -118,17 +118,7 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 ### Contact Section
 
-- **Card wrapper**: `.contact-card` with blue background (`#0267c1`), 5px black border, `4px 8px 0` hard shadow, no border-radius (sharp corners)
-- **Title**: "Contattami!" with double-layer 3D text effect via `data-text` attribute — mint `#99e1d9` front (with 1px black stroke) + black `::before` offset 3px right. Font: display, weight 400. Uses `isolation: isolate` to keep pseudo behind text but above card background
-- **Layout**: `.contact-links` — mobile: `flex-direction: column`. Desktop: `flex-direction: row; justify-content: space-between`, all buttons at same level (no staircase). `.contact-card` gets `max-width: 1280px; margin-inline: auto` on desktop
-- **Button styling**: `.contact-btn` — display font (Plus Jakarta Sans), weight 400, 0.9375rem (15px), 1px black border, `border-radius: 10px`, `2px 4px 0` hard shadow, hover/active lift effect
-- **Button colors by nth-child**: Gmail = `#c3f73a` (lime), GitHub = `#93032e` (maroon), LinkedIn = `#f4743b` (orange)
-- **Button icons**: inline SVGs (`.contact-icon`, 1em sized, `fill="currentColor"`) from Simple Icons — Gmail envelope, GitHub octocat, LinkedIn logo. `gap: var(--space-2)` between icon and text
-- **Links**: `mailto:braida97@gmail.com`, GitHub profile URL set, LinkedIn href empty (TBD)
-- **GSAP animation**: ScrollTrigger-based pop effect. `gsap.fromTo()` with `scale: 0, opacity: 0` → `scale: 1, opacity: 1`, `ease: "back.out(2)"` for bounce overshoot, `stagger: 0.15`, trigger at `top 80%`
-- `#contact` sets only `padding-inline: var(--space-4)` — vertical spacing from global rule
-- `overflow-x: hidden` on `#contact` (in `components.css`) to prevent scrollbars during animation — moved from `body` to avoid clipping absolutely-positioned decorative elements in other sections
-- Penpot source: "Component 6" board in Page 1
+- **Removed** — section deleted from HTML, CSS, and JS. Contact links (Gmail, GitHub, LinkedIn) are accessible via the header mailto button and will be added to the footer instead.
 
 ### Graph Paper Grid
 
@@ -289,7 +279,7 @@ The project structure exists but all visual implementation is being redone. Trea
 | 5 | Projects section with cards | Done (carousel snap scroll, scrollable desc, 2 coming soon cards) |
 | 6 | Skills section | Done (reworked to labeled tag rows: Frontend/Backend/Tools) |
 | 7 | About section | Done (removed — bio moved to hero section as `.hero-bio` card, education card dropped) |
-| 8 | Contact section | Done (card layout, 3D title, button icons, pop animation — styled per Penpot) |
+| 8 | Contact section | Removed — contact links moved to footer (pending) |
 | 9 | Footer | Done |
 | 10 | Responsive desktop adaptation | Done (container max-width 1280px, header gap `--space-8`, projects 3-col grid, skills 4-col grid, contact buttons row) |
 | 11 | GSAP animations (scroll-triggered, micro-interactions) | ⏳ In progress (contact pop-in done, hero starburst done, graph paper grid done, tagline typewriter + blinking cursor done) |
