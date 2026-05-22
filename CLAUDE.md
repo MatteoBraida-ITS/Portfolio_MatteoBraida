@@ -132,18 +132,21 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 ### Graph Paper Grid
 
-- **Class**: `.has-grid` — applied to `<body>` (covers full page including gaps around floating header), plus all sections (`#hero`, `#projects`, `#skills`, `#contact`) and `footer`
+- **Class**: `.has-grid` — applied to `<body>` (covers full page including gaps around floating header and paper sides), plus all sections and `footer`
 - **CSS**: `::before` pseudo-element with `position: absolute; inset: 0; z-index: -1; pointer-events: none`
-  - Grid via two `linear-gradient` layers: horizontal + vertical lines, `black` color, 1px wide, `background-size: 30px 30px`
-  - Position driven by CSS custom property `--grid-pos` (default `0 0`)
+  - Grid via two `linear-gradient` layers: horizontal + vertical lines, 1px wide, `background-size: 30px 30px`
+  - Line color via `--grid-color` custom property: `linear-gradient(var(--grid-color, gray) 1px, transparent 1px)`
+  - Position driven by `--grid-pos` (default `0 0`)
   - `isolation: isolate` on `.has-grid` scopes the `z-index: -1` to the section's stacking context
 - **JS** (`main.js`): `gsap.ticker.add` fires every frame
   - Accumulates `gridY` at `+= 0.1` px/frame (diagonal: X = Y)
-  - Per-section offset formula: `bgY = ((gridY - section.offsetTop) % 30 + 30) % 30` — ensures lines align seamlessly across section boundaries regardless of section height
+  - Per-section offset formula: `bgY = ((gridY - section.offsetTop) % 30 + 30) % 30` — seamless alignment across sections
   - `sectionTops` array rebuilt on `resize`
   - Entire block guarded by `prefers-reduced-motion` check
-- **Speed**: change `gridY += 0.1` — this is px/frame at ~60fps (0.1 = 6px/sec)
-- **Cell size**: `GRID_SIZE = 30` in JS must match `background-size` in CSS — keep them in sync
+- **Speed**: change `gridY += 0.1` — px/frame at ~60fps
+- **Cell size**: `GRID_SIZE = 30` in JS must match `background-size` in CSS — keep in sync
+- **Inside `.paper-bg`**: grid is faded (`--grid-color: rgba(0,0,0,0.08)`) and **static** (not animated). Static via `.paper-bg .has-grid::before { background-position: 0 0 }` — overrides the animated `var(--grid-pos)` with a fixed value
+- **Dark mode grid**: `[data-theme="dark"] .paper-bg { --grid-color: rgba(255,255,255,0.15) }` — must live in `components.css`, NOT `tokens.css`. Reason: `@layer` order is `reset, tokens, base, layout, components` — a `.paper-bg` rule in `components` always beats `[data-theme="dark"]` in `tokens` regardless of specificity
 
 ### Dark Mode
 
@@ -163,7 +166,8 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 ### Header / Dark Mode Button
 
-- **Floating card style**: `background-color: var(--color-bg)`, `border: var(--border)`, `box-shadow: 4px 8px 0`, `position: sticky`, `top: var(--space-8)`, `margin: 0 var(--space-4)` — detached from viewport edges, card-like appearance
+- **Floating card style**: `background-color: var(--color-bg)`, `border: var(--border)`, `box-shadow: 4px 8px 0`, `position: sticky`, `top: var(--space-8)` — detached from viewport edges, card-like appearance
+- **Width capping**: `margin-inline: max(var(--space-4), calc((100dvw - 1280px) / 2))` — aligns with `.paper-bg` at all viewports. On small screens: fixed `var(--space-4)` gap. On large screens: centers at 1280px. No `max-width` needed — the margins do the capping
 - **HTML structure**: `.header-brand` > `.header-logo` (logo only) + `.header-links` (nav + buttons container)
 - **Logo** (`.logo`): `6rem`, rotated `-15deg`, `translateY(15px)` to overflow header top and bottom equally. `line-height: 0` collapses its contribution to header height. `display: inline-block` (required for transform on `<a>`). Yellow with black text-stroke and text-shadow
 - **Header contact button** (`.header-contact-btn`): `<a href="mailto:...">` in `.navBtn-container`, styled alongside header buttons. Placed before the dark mode toggle
@@ -197,9 +201,16 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 - All sections have `scroll-margin-top: 120px` to prevent the sticky header from covering section titles on anchor navigation
 
+### Paper Wrapper
+
+- **Element**: `<div class="paper-bg">` wraps `<main>` + `<footer>`. Header stays outside — it floats above the paper
+- **CSS**: `margin-inline: max(var(--space-4), calc((100dvw - 1280px) / 2))` — same formula as navbar, aligns perfectly at all widths. `margin-top: var(--space-16)`, `border: var(--border)`, `box-shadow: 4px 8px 0 var(--color-black)`, `background-color: var(--color-bg)`
+- **Grid color**: `--grid-color: rgba(0,0,0,0.08)` set on `.paper-bg` — inherited by all `.has-grid` sections inside. Body grid (outside paper) keeps default `gray`
+- **Section backgrounds**: all removed from `#hero`, `#projects`, `#skills`, `#contact`, `footer` — they inherit the paper's `var(--color-bg)`
+
 ### Footer
 
-- Background: `--color-sections` (matches hero — visual bookend, theme-aware), `border-top: var(--border)`
+- `border-top: var(--border)`, inherits paper background
 - Simple centered text: "© 2026 MADE WITH ♡ Braida Matteo"
 - Font: Inter (`--font-reserve`), 0.875rem
 
@@ -281,7 +292,7 @@ The project structure exists but all visual implementation is being redone. Trea
 | 8 | Contact section | Done (card layout, 3D title, button icons, pop animation — styled per Penpot) |
 | 9 | Footer | Done |
 | 10 | Responsive desktop adaptation | Done (container max-width 1280px, header gap `--space-8`, projects 3-col grid, skills 4-col grid, contact buttons row) |
-| 11 | GSAP animations (scroll-triggered, micro-interactions) | ⏳ In progress (contact pop-in done, hero starburst done, graph paper grid done, tagline typewriter done — blinking cursor CSS pending) |
+| 11 | GSAP animations (scroll-triggered, micro-interactions) | ⏳ In progress (contact pop-in done, hero starburst done, graph paper grid done, tagline typewriter + blinking cursor done) |
 | 12 | Accessibility pass | Pending |
 | 13 | SEO and meta tags | ⏳ In progress (`noindex, nofollow` meta added while site is in development — remove before going live) |
 | 14 | Final polish | Pending |
@@ -293,7 +304,7 @@ The project structure exists but all visual implementation is being redone. Trea
 - **Drawer a11y**: focus trap, ESC-to-close, focus return, `role="dialog"` — address at accessibility pass
 - **Hamburger icon**: currently CSS-styled `<span>` bars — consider replacing with SVG for animated open/close transition
 - **Design tool migration**: now using Penpot MCP server for new designs (contact section onwards). Figma references remain for older sections (hero, projects, skills)
-- **Grid line color**: currently `black` (high contrast, neo-brutalist). Could tone down to `rgba(0,0,0,0.06)` for subtlety — developer's call
+- **Grid line color**: body uses `gray` (default fallback), paper sections use `rgba(0,0,0,0.08)` light / `rgba(255,255,255,0.15)` dark — resolved
 - **Button hover press animation**: `.btn` and `.contact-btn` still need `@media (hover: hover)` wrapping to avoid stuck hover state on touch devices — deferred to accessibility pass.
 - **New tokens added**: `--color-chartreuse: #7acc00` (sparkle fill), `--color-lime: #00ff19` (currently used for sparkle — may consolidate with chartreuse), `--color-sections` (theme-aware bg for hero/skills/footer: `#dcebfe` light / `#20294b` dark), `--color-tagline` (hero tagline text: `#000` light / `#ffffff` dark), `--color-skillSections` (skills row dividers: `#000000` light / `#ffffff` dark)
 

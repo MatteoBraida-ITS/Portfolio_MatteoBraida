@@ -1,4 +1,20 @@
 /* ── Header ── */
+.paper-bg {
+  margin-top: var(--space-16);
+  margin-inline: max(var(--space-4), calc((100dvw - 1280px) / 2));
+  background-color: var(--color-bg);
+  border: var(--border);
+  box-shadow: 4px 8px 0 var(--color-black);
+  --grid-color: rgba(0, 0, 0, 0.08);
+}
+
+.paper-bg .has-grid::before {
+  background-position: 0 0;
+}
+
+[data-theme="dark"] .paper-bg {
+  --grid-color: rgba(255, 255, 255, 0.15);
+}
 
 header {
   background-color: var(--color-bg);
@@ -134,8 +150,8 @@ header button span {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(gray 1px, transparent 1px),
-    linear-gradient(90deg, gray 1px, transparent 1px);
+    linear-gradient(var(--grid-color, gray) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color, gray) 1px, transparent 1px);
   background-size: 30px 30px;
   background-position: var(--grid-pos, 0 0);
   pointer-events: none;
@@ -145,7 +161,6 @@ header button span {
 /* ── Hero ── */
 
 #hero {
-  background-color: var(--color-sections);
   border-bottom: var(--border);
   scroll-margin-top: 120px;
 }
@@ -350,7 +365,6 @@ header button span {
 
 /* ── Projects ── */
 #projects {
-  background-color: var(--color-sections);
   scroll-margin-top: 120px;
 }
 
@@ -543,7 +557,6 @@ header button span {
 /* ── Skills ── */
 
 #skills {
-  background-color: var(--color-bg);
   padding-inline: var(--space-4);
   border-bottom: var(--border);
   scroll-margin-top: 120px;
@@ -643,7 +656,6 @@ header button span {
 /* ── Contact ── */
 
 #contact {
-  background-color: var(--color-sections);
   padding-inline: var(--space-4);
   overflow-x: hidden;
   scroll-margin-top: 120px;
@@ -738,7 +750,6 @@ header button span {
 /* ── Footer ── */
 
 footer {
-  background-color: var(--color-bg);
   padding: var(--space-4);
   text-align: center;
   border-top: var(--border);
