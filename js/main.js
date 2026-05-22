@@ -97,7 +97,7 @@ gsap.to(".hero-name-wrap .hero-starburst", {
 
 // ── Contact Slide-in ──
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, TextPlugin);
 
 gsap.fromTo(
   ".contact-btn",
@@ -203,4 +203,24 @@ window.addEventListener("resize", () => {
     navbar.classList.remove("is-open");
     bottoneMenu.setAttribute("aria-expanded", "false");
   }
+});
+
+// ── Animated Tagline ──
+
+const taglineEL = document.querySelector(".tagline");
+const fullText = taglineEL.textContent;
+taglineEL.textContent = "";
+
+gsap.to(taglineEL, {
+  duration: 6,
+  text: {
+    value: fullText,
+    delimiter: "",
+  },
+  ease: "none",
+  scrollTrigger: {
+    trigger: "#hero",
+    start: "top 80%",
+    once: true,
+  },
 });

@@ -54,25 +54,34 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 - Name ("Matteo Braida") in display font, **ExtraBold (800)**, rotated **-10deg**
 - Double-layer text effect: coral (`--color-coral`) text + sage (`--color-sage`) `::before` offset. `position: relative` on `.name`, `z-index: -1` on `::before`
-- **Starburst** (mobile): 16-point star SVG (`.hero-starburst`) centered behind the name via `.hero-name-wrap` wrapper
-  - Wrapper: `position: relative; isolation: isolate` — starburst at `top: 50%; left: 50%; margin: -150px` (half of 300px), `z-index: -1`
-  - Size: 300×300px, `color: var(--color-yellow)`, `stroke: #000; stroke-width: 4` on the `path`
+- **Starburst** (`.hero-starburst`): 16-point star SVG inside `.hero-name-wrap`, centered via `top: 50%; left: 50%; margin: -150px`, `z-index: -1`
+  - Size: 300×300px, `color: var(--color-yellow)`, `stroke: #000; stroke-width: 4`
   - `aria-hidden="true"` (decorative)
-  - GSAP selector: `.hero-name-wrap .hero-starburst` (targets only the mobile one) — `rotation: 360, duration: 40, repeat: -1, ease: "none"`
-- Tagline: "Cerco la precisione in ogni riga. Non sempre ci riesco, ma ci metto tutto me stesso!" — wrapped in `#hero-tagline` flex div, centered; color uses `--color-tagline` (`#000` light / `#ffffff` dark)
-- **Bio card** (`.hero-bio`): yellow bg (`--color-yellow`), border, `--shadow-md`, `max-width: 450px`, `color: #000`. Body text in `--font-body`, `line-height: 1.7`. Sits below tagline in `.hero-right`
+  - GSAP: `.hero-name-wrap .hero-starburst` — `rotation: 360, duration: 40, repeat: -1, ease: "none"`
+  - **Hidden on mobile** (`display: none` via `.hero-name-wrap { display: none }`)
+- **Tagline**: "Ciao! sono Matteo, sviluppatore web in formazione..." — wrapped in `#hero-tagline` flex div, centered; color `--color-tagline` (`#000` light / `#ffffff` dark), `margin-top: var(--space-4)`
+- **Typewriter animation** on `.tagline`: GSAP `TextPlugin` — grabs text, empties element, types it back character by character. `ease: "none"` for steady pace. `ScrollTrigger` on `#hero`, `once: true`. CDN: `TextPlugin.min.js` loaded after `ScrollTrigger.min.js`. Registered via `gsap.registerPlugin(ScrollTrigger, TextPlugin)`
 - Background: `--color-sections` (`#dcebfe` light / `#20294b` dark), `border-bottom: var(--border)`
-- Figma source: `https://www.figma.com/design/hQFWN7ULDcFzq02b3YfqFZ/Untitled?node-id=44-3`
-- Local reference: `assets/design/figma/Mockup_Mobile.png`
+
+#### Hero Mobile Layout
+
+- `.hero-inner`: `display: flex; flex-direction: column; align-items: center`
+- **Photo frame** (`.hero-left`): visible on mobile, `display: flex; justify-content: center; width: 100%; max-width: 280px`
+  - `.hero-photo-wrap`: `position: relative; width: 100%` (base style)
+  - `.hero-photo`: `width: 100%; aspect-ratio: 3/4; background-color: var(--color-steel); border; box-shadow: var(--shadow-lg); overflow: hidden` (base style — mobile-first)
+  - Photo file: `assets/images/PXL_20250504_160419052.jpg` — **pending HTML implementation** (div placeholder still in place)
+- **Sparkle** (`.hero-sparkle`): 4-pointed SVG, visible on mobile at **120×120px**, `position: absolute; top: 0; left: 0; transform: translate(-50%, -50%) rotate(20deg); color: var(--color-lime)`
+- **Name** (`.hero-name-wrap`): `display: none` on mobile
+- **Tagline** (`#hero-tagline`): visible, sits below photo frame
 
 #### Hero Desktop Layout (`@media (min-width: 1024px)`)
 
-- `.hero-inner` has `max-width: 1280px; margin-inline: auto; padding: var(--space-16) var(--space-4)` (base style). On desktop it switches to `flex-direction: row` (stays flexbox, no grid)
-- **Left column** (`.hero-left`): `display: none` on mobile, `display: flex` on desktop. `min-width: 340px` prevents shrinking
-  - `.hero-photo-wrap`: `position: relative; width: 100%; max-width: 340px` — sizing context for photo + sparkle
-  - `.hero-photo`: `aspect-ratio: 3/4`, `--color-steel` bg placeholder, `border`, `--shadow-lg`, `overflow: hidden` (clips future photo)
-  - `.hero-sparkle`: 4-pointed sparkle SVG (`--color-lime`, black stroke), `position: absolute; top: 0; left: 0; transform: translate(-50%, -50%) rotate(20deg)` — centers the sparkle exactly on the frame's upper-left corner. Does NOT rotate (GSAP targets only `.hero-name-wrap .hero-starburst`)
-- **Right column** (`.hero-right`): `display: flex; flex-direction: column; gap: var(--space-8)` — contains `.hero-name-wrap` + `#hero-tagline` + `.hero-bio`
+- `.hero-inner` switches to `flex-direction: row; align-items: center; justify-content: center; gap: var(--space-24)`
+- **Left column** (`.hero-left`): `min-width: 340px`
+  - `.hero-photo-wrap`: `max-width: 340px` (overrides base)
+  - `.hero-sparkle`: `200×200px` (overrides mobile 120px)
+- **Right column** (`.hero-right`): `display: flex; flex-direction: column; gap: var(--space-8)` — contains `.hero-name-wrap` + `#hero-tagline`
+- `.hero-name-wrap`: `display: block` (overrides mobile `display: none`)
 
 ### Projects Section
 
@@ -207,7 +216,7 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 | Aspect | Decision |
 |---|---|
 | Project cards | Text + GitHub repo link only, **no screenshots** for now |
-| Avatar | Placeholder for now, real photo added when site is finished |
+| Avatar | Photo file at `assets/images/PXL_20250504_160419052.jpg` — pending: swap `<div class="hero-photo">` for `<img>` in HTML |
 | Projects at launch | 1 real + 2 "Coming soon" styled cards |
 | Skills | HTML, CSS, JS, Node.js, React, Docker, SQL, REST API — implemented with Devicon + inline SVGs |
 | Contact | Direct mailto, GitHub, LinkedIn — buttons with inline SVG icons, flat row layout, GSAP pop-in animation. Also mailto button in header |
@@ -272,7 +281,7 @@ The project structure exists but all visual implementation is being redone. Trea
 | 8 | Contact section | Done (card layout, 3D title, button icons, pop animation — styled per Penpot) |
 | 9 | Footer | Done |
 | 10 | Responsive desktop adaptation | Done (container max-width 1280px, header gap `--space-8`, projects 3-col grid, skills 4-col grid, contact buttons row) |
-| 11 | GSAP animations (scroll-triggered, micro-interactions) | ⏳ In progress (contact pop-in done, hero starburst done, graph paper grid done — remaining sections pending) |
+| 11 | GSAP animations (scroll-triggered, micro-interactions) | ⏳ In progress (contact pop-in done, hero starburst done, graph paper grid done, tagline typewriter done — blinking cursor CSS pending) |
 | 12 | Accessibility pass | Pending |
 | 13 | SEO and meta tags | ⏳ In progress (`noindex, nofollow` meta added while site is in development — remove before going live) |
 | 14 | Final polish | Pending |
