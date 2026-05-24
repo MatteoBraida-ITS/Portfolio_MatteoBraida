@@ -200,8 +200,13 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 ### Footer
 
-- `border-top: var(--border)`, inherits paper background
-- Simple centered text: "© 2026 MADE WITH ♡ Braida Matteo"
+- `border-top: var(--border)`, inherits paper background, `text-align: center`
+- **`.quick-links`** div: contains a `<ul>` with nav links (Home, Progetti, Skills)
+  - `.quick-links ul`: `display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4)` — left-aligned stacked links
+  - Links use `font-family: var(--font-reserve)` — they are UI/nav elements, not headings
+  - **Known bug**: link text is currently outside the `<a>` tag (`<li><a href="#hero"></a>Home</li>`) — must be moved inside: `<li><a href="#hero">Home</a></li>`
+  - `text-align: center` on `footer` is inherited — override with `align-items: flex-start` on the flex container (not `text-align: left`, which doesn't affect flex child positioning)
+- Copyright line: "© 2026 MADE WITH ♡ Braida Matteo"
 - Font: Inter (`--font-reserve`), 0.875rem
 
 ### What NOT to Do
