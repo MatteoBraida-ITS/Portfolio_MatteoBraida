@@ -118,7 +118,7 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 ### Contact Section
 
-- **Removed** — section deleted from HTML, CSS, and JS. Contact links (Gmail, GitHub, LinkedIn) are accessible via the header mailto button and will be added to the footer instead.
+- **Removed** — section deleted from HTML, CSS, and JS. Contact links (GitHub, LinkedIn) are now in the footer `.social-links`. Mailto button in header.
 
 ### Graph Paper Grid
 
@@ -200,13 +200,18 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 
 ### Footer
 
-- `border-top: var(--border)`, inherits paper background, `text-align: center`
-- **`.quick-links`** div: contains a `<ul>` with nav links (Home, Progetti, Skills)
+- `border-top: var(--border)`, inherits paper background
+- **Two-column layout** on desktop: `.footer-links` → `display: flex; flex-direction: row; align-items: flex-start; gap: var(--space-24)` (stacked on mobile)
+- **Left column** (`.quick-links`): `<h3>Link veloci</h3>` + `<ul>` with nav links (Home, Progetti, Skills)
   - `.quick-links ul`: `display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4)` — left-aligned stacked links
-  - Links use `font-family: var(--font-reserve)` — they are UI/nav elements, not headings
-  - **Known bug**: link text is currently outside the `<a>` tag (`<li><a href="#hero"></a>Home</li>`) — must be moved inside: `<li><a href="#hero">Home</a></li>`
-  - `text-align: center` on `footer` is inherited — override with `align-items: flex-start` on the flex container (not `text-align: left`, which doesn't affect flex child positioning)
-- Copyright line: "© 2026 MADE WITH ♡ Braida Matteo"
+  - Links use `font-family: var(--font-reserve)`, `font-weight: 400`
+- **Right column** (`.footer-contact-links`): `<h3>Contattami!</h3>` + `.social-links` div with inline SVG icons
+  - `.social-links`: `display: flex; align-items: center; gap: var(--space-2)`
+  - **GitHub icon**: inline SVG, `viewBox="0 0 24 24"`, 40×40px, `fill="currentColor"`
+  - **LinkedIn icon**: inline SVG, `viewBox="0 0 20 20"`, 30×30px, `fill="currentColor"` — uses nested `<g transform>` to offset path coordinates
+  - `.footer-contact-links` has `margin-top: var(--space-4)` on mobile, reset to `0` on desktop
+- **Divider**: `<hr class="footer-divider">` between `.footer-links` and copyright — `border: none; border-top: var(--border); margin-block: var(--space-4)`
+- Copyright line: "© 2026 Braida Matteo | Built with ♡"
 - Font: Inter (`--font-reserve`), 0.875rem
 
 ### What NOT to Do
@@ -225,7 +230,7 @@ The design follows **neo-brutalism** principles inspired by [neobrutalism.dev](h
 | Avatar | Photo file at `assets/images/PXL_20250504_160419052.jpg` — pending: swap `<div class="hero-photo">` for `<img>` in HTML |
 | Projects at launch | 1 real + 2 "Coming soon" styled cards |
 | Skills | HTML, CSS, JS, Node.js, React, Docker, SQL, REST API — implemented with Devicon + inline SVGs |
-| Contact | Direct mailto, GitHub, LinkedIn — buttons with inline SVG icons, flat row layout, GSAP pop-in animation. Also mailto button in header |
+| Contact | GitHub + LinkedIn inline SVG icons in footer `.social-links`. Mailto button in header |
 | Real addresses/links | Developer inserts these during implementation |
 | Mobile menu v1 | **Side drawer** from right |
 
@@ -284,7 +289,7 @@ The project structure exists but all visual implementation is being redone. Trea
 | 5 | Projects section with cards | Done (carousel snap scroll, scrollable desc, 2 coming soon cards) |
 | 6 | Skills section | Done (reworked to labeled tag rows: Frontend/Backend/Tools) |
 | 7 | About section | Done (removed — bio moved to hero section as `.hero-bio` card, education card dropped) |
-| 8 | Contact section | Removed — contact links moved to footer (pending) |
+| 8 | Contact section | Removed — contact links (GitHub, LinkedIn) now in footer |
 | 9 | Footer | Done |
 | 10 | Responsive desktop adaptation | Done (container max-width 1280px, header gap `--space-8`, projects 3-col grid, skills 4-col grid, contact buttons row) |
 | 11 | GSAP animations (scroll-triggered, micro-interactions) | ⏳ In progress (contact pop-in done, hero starburst done, graph paper grid done, tagline typewriter + blinking cursor done) |

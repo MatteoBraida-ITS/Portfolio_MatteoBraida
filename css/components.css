@@ -661,10 +661,23 @@ footer {
   border-top: var(--border);
 }
 
+footer h3 {
+  text-align: left;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+}
+
 footer p {
   font-family: var(--font-reserve);
+  font-weight: 700;
   font-size: 0.875rem;
   color: var(--color-tagline);
+}
+
+.quick-links {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-4);
 }
 
 .quick-links ul {
@@ -677,7 +690,36 @@ footer p {
 .quick-links a {
   font-family: var(--font-reserve);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 400;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.footer-contact-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.footer-contact-btn {
+  text-decoration: none;
+  font-family: var(--font-reserve);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.footer-divider {
+  border: none;
+  border-top: var(--border);
+  margin-block: var(--space-4);
+  color: var(--color-skillSections);
 }
 
 /* ── Desktop Layout ── */
@@ -839,5 +881,16 @@ footer p {
   .skills-row-label {
     min-width: 90px;
     text-align: right;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-24);
+  }
+
+  .footer-contact-links {
+    margin-top: 0;
   }
 }
