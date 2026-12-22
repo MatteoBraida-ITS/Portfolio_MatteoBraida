@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
 
 const FERMO = window.matchMedia("(prefers-reduced-motion: reduce)");
+const TOCCO = window.matchMedia("(pointer: coarse)");
 const DISTANZA = 16;
 
 export function attivaAbout() {
@@ -19,7 +20,7 @@ export function attivaAbout() {
 
     const [trascina] = Draggable.create(finestra, {
       type: "x,y",
-      trigger: barra,
+      trigger: TOCCO.matches ? finestra : barra,
       bounds: sezione,
       cursor: false,
       zIndexBoost: false,
@@ -57,6 +58,8 @@ export function attivaAbout() {
             ? { x: (lato * (finestra.offsetWidth + DISTANZA)) / 2 }
             : { y: (lato * sezione.offsetHeight) / 2 },
         );
+        trascina.update(true);
+        if (!affianca) gsap.set(finestra, { y: `-=${lato * DISTANZA}` });
         piazzata = true;
       }
       trascina.update(true);

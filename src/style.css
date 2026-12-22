@@ -2,7 +2,6 @@
   --barra: #1a1b1d;
   --sfondo: #27282a;
   --pannello: #303134;
-  --puntino: #ffffff12;
   --testo: #ece9e4;
   --tenue: #b3b5ba;
   --accento: #5863f8;
@@ -11,7 +10,6 @@
   --font-testo: "Familjen Grotesk", "Trebuchet MS", sans-serif;
 
   --bordo: clamp(1.25rem, 4vw, 3.5rem);
-  --passo: 14px;
   --spazio: 14px;
 }
 
@@ -330,24 +328,11 @@ nav a:focus-visible {
 }
 
 .hero {
-  background:
-    radial-gradient(ellipse 1100px 540px at 30% 0, #ffffff12, transparent),
-    var(--sfondo);
   min-height: calc(100svh - 64px);
   padding: 1.5rem var(--bordo) var(--bordo);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(circle, var(--puntino) 0 2px, transparent 2.6px)
-    50% 0 / var(--passo) var(--passo);
-  mask-image: linear-gradient(#000 25%, transparent 80%);
 }
 
 h1 {
@@ -807,8 +792,25 @@ h2 {
 }
 
 @media (max-width: 560px) {
+  .finestra {
+    width: min(100%, 300px);
+  }
+
+  .saluto {
+    font-size: 2.1rem;
+  }
+
   .hobby {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1rem;
+  }
+
+  .hobby li {
+    gap: 0.5rem;
+  }
+
+  .hobby svg {
+    width: 56px;
   }
 }
 
