@@ -141,7 +141,6 @@ main {
 
 .sovrapposti .sezione {
   min-height: calc(100lvh - 64px);
-  box-shadow: 0 -10px 50px #00000073;
 }
 
 .sovrapposti .sezione:not(.contatti) {
@@ -150,7 +149,7 @@ main {
 
 .ombra {
   position: absolute;
-  z-index: 1;
+  z-index: 9999;
   inset: 0;
   background: #000;
   opacity: 0;
@@ -182,17 +181,7 @@ header a {
   --scarto: 2.4em;
   --taglio: 4.4em;
   font-size: 2.1rem;
-  opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transition:
-    opacity 0.2s,
-    visibility 0.2s;
-}
-
-.logo.esteso {
-  opacity: 1;
-  visibility: visible;
 }
 
 .tassello {
@@ -373,7 +362,8 @@ h1 {
   display: block;
 }
 
-.lettera {
+.lettera,
+.barra {
   cursor:
     url("./assets/cursori/aperta.png") 16 16,
     grab;
@@ -386,7 +376,7 @@ h1 {
     grab;
 }
 
-.lettera.presa {
+.presa {
   cursor:
     url("./assets/cursori/chiusa.png") 16 16,
     grabbing;
@@ -443,8 +433,7 @@ h1 {
 
 .riga,
 h2,
-h3,
-.gruppo li {
+h3 {
   font-variation-settings:
     "wght" 500,
     "ELSH" 2;
@@ -463,8 +452,7 @@ h3,
 }
 
 h2,
-h3,
-.gruppo li {
+h3 {
   font-family: var(--font-pixel);
   font-weight: 500;
   line-height: 0.85;
@@ -649,27 +637,189 @@ h2 {
   width: 1rem;
 }
 
-.gruppo {
+.about {
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  align-items: baseline;
-  padding-block: 1.5rem;
-  border-top: 4px dotted #6d7077;
+  place-items: center;
 }
 
-.gruppo h3 {
-  color: var(--tenue);
-  font-size: 2rem;
+.icone,
+.finestra {
+  grid-area: 1 / 1;
 }
 
-.gruppo ul {
+.nascosto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.icone {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem clamp(1.5rem, 4vw, 3.5rem);
+  justify-content: center;
+  gap: 1rem clamp(0.5rem, 6vw, 5rem);
 }
 
-.gruppo li {
-  font-size: clamp(3.2rem, 8vw, 6.5rem);
+.icona {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 0;
+  background: none;
+  color: var(--testo);
+  font: 500 clamp(1.8rem, 4vw, 2.6rem)/0.85 var(--font-pixel);
+  font-variation-settings:
+    "wght" 500,
+    "ELSH" 2;
+}
+
+.icona svg {
+  width: clamp(92px, 30vw, 190px);
+}
+
+.icona .retro {
+  fill: color-mix(in srgb, var(--accento) 60%, var(--sfondo));
+}
+
+.icona .fronte {
+  fill: var(--accento);
+  transform-origin: 0 16px;
+  transition: transform 0.2s steps(3);
+}
+
+.icona .luce {
+  fill: #8f97ff;
+}
+
+.icona .nome {
+  padding: 0.1em 0.3em 0.2em;
+}
+
+.icona[aria-expanded="true"] .fronte,
+.icona:hover .fronte,
+.icona:focus-visible .fronte {
+  transform: scaleY(0.75);
+}
+
+.icona:hover .nome {
+  background: var(--accento);
+  color: #fff;
+}
+
+.finestra {
+  z-index: 1;
+  width: min(100%, 560px);
+  border: 2px solid var(--accento);
+  background: var(--pannello);
+  visibility: hidden;
+}
+
+.finestra.visibile {
+  visibility: visible;
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  padding-left: 1rem;
+  background: var(--accento);
+  color: #fff;
+  font: 500 1.8rem/1 var(--font-pixel);
+}
+
+.chiudi {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.chiudi:hover {
+  background: var(--testo);
+  color: #1c1d1f;
+}
+
+.chiudi:focus-visible {
+  outline-offset: -6px;
+}
+
+.chiudi svg {
+  width: 21px;
+}
+
+.testo {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+}
+
+.saluto {
+  margin-bottom: 0.3em;
+  font: 500 clamp(2.3rem, 6vw, 3.4rem)/0.9 var(--font-pixel);
+}
+
+.hobby {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+}
+
+.hobby li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.75rem;
+  text-align: center;
+  font: 500 clamp(1.5rem, 3vw, 2rem)/1 var(--font-pixel);
+}
+
+.hobby svg {
+  width: clamp(64px, 12vw, 96px);
+}
+
+.hobby .blu {
+  fill: var(--accento);
+}
+
+.hobby .luce {
+  fill: #8f97ff;
+}
+
+.hobby .bianco {
+  fill: var(--testo);
+}
+
+.hobby .rosso {
+  fill: #d8202e;
+}
+
+.hobby .nero {
+  fill: #0f0f10;
+}
+
+@media (max-width: 560px) {
+  .hobby {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hobby .scuro {
+  fill: color-mix(in srgb, var(--accento) 45%, var(--sfondo));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icona .fronte {
+    transition: none;
+  }
 }
 
 .contatti {
@@ -685,23 +835,33 @@ h2 {
 }
 
 .recapiti {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1rem 3rem;
-  font-size: 1.5rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  font-size: clamp(1.4rem, 4vw, 2.75rem);
+  line-height: 1.2;
 }
 
 .recapiti a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  text-decoration: none;
+}
+
+.recapiti svg {
+  flex: none;
+  width: clamp(32px, 4vw, 48px);
+}
+
+.recapiti span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
 
-.recapiti a:hover {
-  text-decoration-thickness: 3px;
-}
-
-.mail {
-  font-size: clamp(1.6rem, 4vw, 2.75rem);
+.recapiti a:hover span {
+  text-decoration-thickness: 4px;
 }
 
 small {
@@ -711,15 +871,6 @@ small {
   font-size: 1rem;
 }
 
-@media (max-width: 700px) {
-  .gruppo {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .gruppo {
-    gap: 1rem;
-  }
-}
 
 @media (min-width: 701px) and (max-width: 999px) {
   .matrice {

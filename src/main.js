@@ -7,6 +7,7 @@ import { Draggable } from "gsap/Draggable";
 import Lenis from "lenis";
 import { mostraLinguaggi } from "./linguaggi.js";
 import { attivaProgetti } from "./progetti.js";
+import { attivaAbout } from "./about.js";
 import { attivaLogo } from "./logo.js";
 import { attivaMenu } from "./menu.js";
 import { attivaLinguette } from "./linguette.js";
@@ -43,7 +44,7 @@ const comparsa = (trigger, start = "top 90%") => ({
 });
 
 gsap.matchMedia().add(MOVIMENTO, () => {
-  gsap.utils.toArray("h2").forEach((titolo) => {
+  gsap.utils.toArray("h2:not(.nascosto)").forEach((titolo) => {
     const { chars } = SplitText.create(titolo, { type: "words,chars" });
     gsap.from(chars, {
       yPercent: 50,
@@ -63,15 +64,12 @@ gsap.matchMedia().add(MOVIMENTO, () => {
     scrollTrigger: comparsa(".progetti"),
   });
 
-  gsap.utils.toArray(".gruppo").forEach((gruppo) => {
-    gsap.from(gruppo.querySelectorAll("h3, li"), {
-      x: -50,
-      opacity: 0,
-      duration: 0.6,
-      ease: "power3.out",
-      stagger: 0.08,
-      scrollTrigger: comparsa(gruppo, "top 98%"),
-    });
+  gsap.from(".icona", {
+    scale: 0,
+    duration: 0.4,
+    ease: "steps(6)",
+    stagger: 0.12,
+    scrollTrigger: comparsa(".about", "top 45%"),
   });
 
   gsap.from(".recapiti a", {
@@ -98,6 +96,8 @@ attivaLinguette();
 attivaLogo();
 
 attivaProgetti();
+
+attivaAbout();
 
 document.querySelectorAll(".linguaggi").forEach(async (blocco) => {
   await mostraLinguaggi(blocco);

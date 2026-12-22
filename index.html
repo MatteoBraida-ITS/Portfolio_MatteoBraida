@@ -41,7 +41,7 @@
         </a>
         <nav aria-label="Navigazione principale">
           <a href="#progetti">Progetti</a>
-          <a href="#skills">Skills</a>
+          <a href="#about">About</a>
           <a href="#contatti">Contatti</a>
         </nav>
       </header>
@@ -104,11 +104,10 @@
               >
                 <div class="descrizione">
                   <p>
-                    App full-stack per gestire i corsi interni di
-                    un’azienda: i referenti li assegnano e ne seguono le
-                    statistiche, i dipendenti li completano. Frontend in
-                    React, API REST in Node.js ed Express, database
-                    PostgreSQL in Docker.
+                    App full-stack per gestire i corsi interni di un’azienda: i
+                    referenti li assegnano e ne seguono le statistiche, i
+                    dipendenti li completano. Frontend in React, API REST in
+                    Node.js ed Express, database PostgreSQL in Docker.
                   </p>
                   <a
                     class="bottone"
@@ -124,10 +123,7 @@
                     </span>
                   </a>
                 </div>
-                <div
-                  class="linguaggi"
-                  data-repo="MatteoBraida-ITS/Academy"
-                >
+                <div class="linguaggi" data-repo="MatteoBraida-ITS/Academy">
                   <div class="matrice" aria-hidden="true"></div>
                   <ul
                     class="legenda"
@@ -144,11 +140,10 @@
                 <div class="descrizione">
                   <p class="stato">In sviluppo</p>
                   <p>
-                    Piattaforma web per riunire materiale didattico,
-                    verifiche e voti di una scuola. Per ora ci sono gli
-                    utenti con i loro ruoli e la prima dashboard. Frontend
-                    in React, backend in Django, database PostgreSQL in
-                    Docker.
+                    Piattaforma web per riunire materiale didattico, verifiche e
+                    voti di una scuola. Per ora ci sono gli utenti con i loro
+                    ruoli e la prima dashboard. Frontend in React, backend in
+                    Django, database PostgreSQL in Docker.
                   </p>
                   <a
                     class="bottone"
@@ -183,10 +178,10 @@
               >
                 <div class="descrizione">
                   <p>
-                    App full-stack per ferie e permessi di lavoro: i
-                    dipendenti inviano le richieste, i responsabili le
-                    approvano o le rifiutano. Frontend in React, API REST
-                    in Node.js ed Express, database PostgreSQL in Docker.
+                    App full-stack per ferie e permessi di lavoro: i dipendenti
+                    inviano le richieste, i responsabili le approvano o le
+                    rifiutano. Frontend in React, API REST in Node.js ed
+                    Express, database PostgreSQL in Docker.
                   </p>
                   <a
                     class="bottone"
@@ -217,31 +212,234 @@
           </div>
         </section>
 
-        <div id="skills" class="ancora"></div>
-        <section class="foglio sezione">
-          <h2>Skills</h2>
-          <div class="gruppo">
-            <h3>Frontend</h3>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JS</li>
-              <li>React</li>
-            </ul>
+        <div id="about" class="ancora"></div>
+        <section class="foglio sezione about">
+          <h2 class="nascosto">About me</h2>
+          <ul class="icone">
+            <li>
+              <button
+                type="button"
+                class="icona"
+                aria-expanded="false"
+                aria-controls="finestra-about"
+              >
+                <svg
+                  viewBox="0 0 20 16"
+                  shape-rendering="crispEdges"
+                  aria-hidden="true"
+                >
+                  <path
+                    class="retro"
+                    d="M1 1h1v-1h6v1h1v1h10v1h1v12h-1v1h-18v-1h-1v-13h1z"
+                  />
+                  <g class="fronte">
+                    <path d="M0 5h20v10h-1v1h-18v-1h-1z" />
+                    <path class="luce" d="M1 5h18v1h-18z" />
+                  </g>
+                </svg>
+                <span class="nome">about me</span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="icona"
+                aria-expanded="false"
+                aria-controls="finestra-piace"
+              >
+                <svg
+                  viewBox="0 0 20 16"
+                  shape-rendering="crispEdges"
+                  aria-hidden="true"
+                >
+                  <path
+                    class="retro"
+                    d="M1 1h1v-1h6v1h1v1h10v1h1v12h-1v1h-18v-1h-1v-13h1z"
+                  />
+                  <g class="fronte">
+                    <path d="M0 5h20v10h-1v1h-18v-1h-1z" />
+                    <path class="luce" d="M1 5h18v1h-18z" />
+                  </g>
+                </svg>
+                <span class="nome">cosa mi piace</span>
+              </button>
+            </li>
+          </ul>
+          <div
+            class="finestra"
+            id="finestra-about"
+            role="region"
+            aria-label="about me"
+          >
+            <div class="barra">
+              <span aria-hidden="true">about me</span>
+              <button type="button" class="chiudi" aria-label="Chiudi">
+                <svg
+                  viewBox="0 0 7 7"
+                  shape-rendering="crispEdges"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M0 0h1v1h1v1h1v1h1v-1h1v-1h1v-1h1v1h-1v1h-1v1h-1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-1v-1h1v-1h1v-1h1v-1h-1v-1h-1v-1h-1z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="testo">
+              <p class="saluto">Ciao! Sono Matteo Braida</p>
+              <p>Aspirante web developer che pone le idee prima di tutto.</p>
+            </div>
           </div>
-          <div class="gruppo">
-            <h3>Backend</h3>
-            <ul>
-              <li>Node.js</li>
-              <li>PostgreSQL</li>
-              <li>REST API</li>
-            </ul>
-          </div>
-          <div class="gruppo">
-            <h3>Tools</h3>
-            <ul>
-              <li>Docker</li>
-            </ul>
+          <div
+            class="finestra"
+            id="finestra-piace"
+            role="region"
+            aria-label="cosa mi piace"
+          >
+            <div class="barra">
+              <span aria-hidden="true">cosa mi piace</span>
+              <button type="button" class="chiudi" aria-label="Chiudi">
+                <svg
+                  viewBox="0 0 7 7"
+                  shape-rendering="crispEdges"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M0 0h1v1h1v1h1v1h1v-1h1v-1h1v-1h1v1h-1v1h-1v1h-1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-1v-1h1v-1h1v-1h1v-1h-1v-1h-1v-1h-1z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="testo">
+              <ul class="hobby">
+                <li>
+                  <svg
+                    viewBox="0 0 16 16"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                  >
+                    <path
+                      class="blu"
+                      d="M2 3h4v1h-4zM10 3h4v1h-4zM1 4h14v1h-14zM1 5h2v1h-2zM4 5h8v1h-8zM13 5h2v1h-2zM0 6h2v1h-2zM5 6h6v1h-6zM12 6h1v1h-1zM14 6h2v1h-2zM0 7h3v1h-3zM4 7h8v1h-8zM13 7h3v1h-3zM0 8h16v1h-16zM0 9h5v1h-5zM11 9h5v1h-5zM0 10h4v1h-4zM12 10h4v1h-4zM1 11h2v1h-2zM13 11h2v1h-2z"
+                    />
+                    <path
+                      class="luce"
+                      d="M12 5h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM12 7h1v1h-1z"
+                    />
+                    <path
+                      class="bianco"
+                      d="M3 5h1v1h-1zM2 6h3v1h-3zM3 7h1v1h-1z"
+                    />
+                    <path class="scuro" d="M5 9h6v1h-6z" />
+                  </svg>
+                  videogiochi
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 16 16"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                  >
+                    <path
+                      class="blu"
+                      d="M4 1h1v1h-1zM11 1h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM1 4h14v1h-14zM0 5h16v1h-16zM0 6h2v1h-2zM12 6h4v1h-4zM0 7h2v1h-2zM6 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM0 8h2v1h-2zM6 8h2v1h-2zM12 8h4v1h-4zM0 9h2v1h-2zM6 9h3v1h-3zM12 9h1v1h-1zM14 9h2v1h-2zM0 10h2v1h-2zM6 10h2v1h-2zM12 10h4v1h-4zM0 11h2v1h-2zM6 11h1v1h-1zM12 11h4v1h-4zM0 12h2v1h-2zM12 12h4v1h-4zM0 13h16v1h-16zM1 14h14v1h-14zM2 15h2v1h-2zM12 15h2v1h-2z"
+                    />
+                    <path class="luce" d="M13 7h1v1h-1zM13 9h1v1h-1z" />
+                    <path
+                      class="bianco"
+                      d="M2 6h10v1h-10zM2 7h4v1h-4zM7 7h5v1h-5zM2 8h4v1h-4zM8 8h4v1h-4zM2 9h4v1h-4zM9 9h3v1h-3zM2 10h4v1h-4zM8 10h4v1h-4zM2 11h4v1h-4zM7 11h5v1h-5zM2 12h10v1h-10z"
+                    />
+                  </svg>
+                  serie tv e film
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 16 16"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                  >
+                    <path
+                      class="blu"
+                      d="M3 1h1v1h-1zM7 1h2v1h-2zM12 1h1v1h-1zM1 2h1v1h-1zM3 2h2v1h-2zM6 2h4v1h-4zM11 2h2v1h-2zM14 2h1v1h-1zM1 3h14v1h-14zM2 4h12v1h-12zM1 5h14v1h-14zM0 6h16v1h-16zM1 7h3v1h-3zM5 7h3v1h-3zM9 7h3v1h-3zM13 7h2v1h-2zM1 8h2v1h-2zM6 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1z"
+                    />
+                    <path
+                      class="bianco"
+                      d="M4 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM3 8h3v1h-3zM7 8h3v1h-3zM11 8h3v1h-3zM3 9h10v1h-10zM2 10h2v1h-2zM6 10h4v1h-4zM12 10h2v1h-2zM2 11h2v1h-2zM6 11h4v1h-4zM12 11h2v1h-2zM2 12h12v1h-12zM3 13h10v1h-10zM5 14h6v1h-6z"
+                    />
+                    <path
+                      class="nero"
+                      d="M4 10h2v1h-2zM10 10h2v1h-2zM4 11h2v1h-2zM10 11h2v1h-2z"
+                    />
+                  </svg>
+                  anime
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 16 16"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                  >
+                    <path
+                      class="blu"
+                      d="M5 1h6v1h-6zM3 2h10v1h-10zM2 3h3v1h-3zM11 3h3v1h-3zM2 4h2v1h-2zM12 4h2v1h-2zM1 5h2v1h-2zM13 5h2v1h-2zM1 6h2v1h-2zM13 6h2v1h-2zM1 7h2v1h-2zM13 7h2v1h-2z"
+                    />
+                    <path
+                      class="luce"
+                      d="M3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h1v1h-1zM12 13h1v1h-1z"
+                    />
+                    <path
+                      class="bianco"
+                      d="M1 8h2v1h-2zM13 8h2v1h-2zM0 9h3v1h-3zM13 9h3v1h-3zM0 10h3v1h-3zM13 10h3v1h-3zM0 11h3v1h-3zM13 11h3v1h-3zM0 12h3v1h-3zM13 12h3v1h-3zM1 13h2v1h-2zM13 13h2v1h-2z"
+                    />
+                  </svg>
+                  musica
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 16 16"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                  >
+                    <path
+                      class="blu"
+                      d="M2 2h12v1h-12zM2 3h12v1h-12zM2 4h2v1h-2zM12 4h2v1h-2zM2 5h2v1h-2zM12 5h2v1h-2zM2 6h2v1h-2zM6 6h4v1h-4zM12 6h2v1h-2zM2 7h2v1h-2zM6 7h4v1h-4zM12 7h2v1h-2zM2 8h2v1h-2zM6 8h4v1h-4zM12 8h2v1h-2zM2 9h2v1h-2zM6 9h4v1h-4zM12 9h2v1h-2zM2 10h2v1h-2zM12 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h12v1h-12zM2 13h12v1h-12z"
+                    />
+                    <path
+                      class="luce"
+                      d="M3 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM0 3h2v1h-2zM14 3h2v1h-2zM0 6h2v1h-2zM14 6h2v1h-2zM0 9h2v1h-2zM14 9h2v1h-2zM0 12h2v1h-2zM14 12h2v1h-2zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1z"
+                    />
+                    <path
+                      class="bianco"
+                      d="M4 4h8v1h-8zM4 5h8v1h-8zM4 6h2v1h-2zM10 6h2v1h-2zM4 7h2v1h-2zM10 7h2v1h-2zM4 8h2v1h-2zM10 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2zM4 10h8v1h-8zM4 11h8v1h-8z"
+                    />
+                  </svg>
+                  tecnologia
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 16 16"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                  >
+                    <path
+                      class="bianco"
+                      d="M7 1h2v1h-2zM7 2h2v1h-2zM0 7h2v1h-2zM14 7h2v1h-2z"
+                    />
+                    <path
+                      class="rosso"
+                      d="M4 1h1v1h-1zM11 1h1v1h-1zM2 2h3v1h-3zM11 2h3v1h-3zM1 3h1v1h-1zM3 3h2v1h-2zM7 3h2v1h-2zM11 3h2v1h-2zM14 3h1v1h-1zM0 4h2v1h-2zM3 4h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM14 4h2v1h-2zM0 5h2v1h-2zM3 5h2v1h-2zM7 5h2v1h-2zM11 5h2v1h-2zM14 5h2v1h-2zM0 6h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM14 6h2v1h-2zM3 7h2v1h-2zM7 7h2v1h-2zM11 7h2v1h-2zM3 8h2v1h-2zM7 8h2v1h-2zM11 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2zM11 9h2v1h-2zM3 10h2v1h-2zM7 10h2v1h-2zM11 10h2v1h-2zM3 11h2v1h-2zM7 11h2v1h-2zM11 11h2v1h-2zM3 12h2v1h-2zM7 12h2v1h-2zM11 12h2v1h-2zM3 13h2v1h-2zM7 13h2v1h-2zM11 13h2v1h-2zM3 14h2v1h-2zM7 14h2v1h-2zM11 14h2v1h-2z"
+                    />
+                    <path
+                      class="nero"
+                      d="M5 1h2v1h-2zM9 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM2 3h1v1h-1zM5 3h2v1h-2zM9 3h2v1h-2zM13 3h1v1h-1zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h2v1h-2zM13 4h1v1h-1zM2 5h1v1h-1zM5 5h2v1h-2zM9 5h2v1h-2zM13 5h1v1h-1zM2 6h1v1h-1zM5 6h2v1h-2zM9 6h2v1h-2zM13 6h1v1h-1zM5 7h2v1h-2zM9 7h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM5 10h2v1h-2zM9 10h2v1h-2zM5 11h2v1h-2zM9 11h2v1h-2zM5 12h2v1h-2zM9 12h2v1h-2zM5 13h2v1h-2zM9 13h2v1h-2zM5 14h2v1h-2zM9 14h2v1h-2z"
+                    />
+                  </svg>
+                  Calcio
+                </li>
+              </ul>
+            </div>
           </div>
         </section>
       </main>
@@ -250,15 +448,29 @@
       <footer class="foglio sezione contatti">
         <h2>Contattami!</h2>
         <div class="recapiti">
-          <a class="mail" href="mailto:braida97@gmail.com">
-            braida97@gmail.com
+          <a href="mailto:braida97@gmail.com">
+            <svg
+              viewBox="0 0 16 16"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <path fill="currentColor" d="M0 2h16v1h-16zM0 3h1v1h-1zM2 3h12v1h-12zM15 3h1v1h-1zM0 4h2v1h-2zM3 4h10v1h-10zM14 4h2v1h-2zM0 5h3v1h-3zM4 5h8v1h-8zM13 5h3v1h-3zM0 6h4v1h-4zM5 6h6v1h-6zM12 6h4v1h-4zM0 7h5v1h-5zM6 7h4v1h-4zM11 7h5v1h-5zM0 8h6v1h-6zM7 8h2v1h-2zM10 8h6v1h-6zM0 9h7v1h-7zM9 9h7v1h-7zM0 10h16v1h-16zM0 11h16v1h-16zM0 12h16v1h-16zM0 13h16v1h-16z" />
+            </svg>
+            <span>braida97@gmail.com</span>
           </a>
           <a
             href="https://github.com/MatteoBraida-ITS"
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub
+            <svg
+              viewBox="0 0 16 16"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <path fill="currentColor" d="M5 0h6v1h-6zM3 1h10v1h-10zM2 2h12v1h-12zM1 3h2v1h-2zM4 3h8v1h-8zM13 3h2v1h-2zM1 4h2v1h-2zM6 4h4v1h-4zM13 4h2v1h-2zM0 5h3v1h-3zM13 5h3v1h-3zM0 6h3v1h-3zM13 6h3v1h-3zM0 7h2v1h-2zM14 7h2v1h-2zM0 8h2v1h-2zM14 8h2v1h-2zM0 9h3v1h-3zM13 9h3v1h-3zM0 10h3v1h-3zM13 10h3v1h-3zM0 11h5v1h-5zM11 11h5v1h-5zM1 12h1v1h-1zM3 12h3v1h-3zM10 12h5v1h-5zM1 13h2v1h-2zM10 13h5v1h-5zM2 14h4v1h-4zM10 14h4v1h-4zM4 15h2v1h-2zM10 15h2v1h-2z" />
+            </svg>
+            <span>GitHub</span>
           </a>
         </div>
         <small>© 2026 Braida Matteo</small>
