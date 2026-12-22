@@ -24,6 +24,7 @@ export function attivaAbout() {
       bounds: sezione,
       cursor: false,
       zIndexBoost: false,
+      dragClickables: false,
       allowContextMenu: true,
       onPress: () => barra.classList.add("presa"),
       onRelease: () => barra.classList.remove("presa"),
