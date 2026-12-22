@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#27282a" />
+    <meta name="theme-color" content="#1a1b1d" />
     <title>Matteo Braida - Web Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,154 +61,158 @@
           <h2>I miei progetti</h2>
 
           <div class="progetti">
-            <div class="fila">
-              <article class="schermo progetto aperto">
-                <div class="interno">
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded="true"
-                      aria-controls="academy"
-                    >
-                      Academy aziendale
-                    </button>
-                  </h3>
-                  <div class="corpo" id="academy">
-                    <div class="contenuto">
-                      <div class="descrizione">
-                        <p>
-                          App full-stack per gestire i corsi interni di
-                          un’azienda: i referenti li assegnano e ne seguono le
-                          statistiche, i dipendenti li completano. Frontend in
-                          React, API REST in Node.js ed Express, database
-                          PostgreSQL in Docker.
-                        </p>
-                        <a
-                          class="bottone"
-                          href="https://github.com/MatteoBraida-ITS/Academy"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>Vai al progetto</span>
-                          <span class="freccia">
-                            <svg aria-hidden="true">
-                              <use href="#freccia" />
-                            </svg>
-                          </span>
-                        </a>
-                      </div>
-                      <div
-                        class="linguaggi"
-                        data-repo="MatteoBraida-ITS/Academy"
-                      >
-                        <div class="matrice" aria-hidden="true"></div>
-                        <ul
-                          class="legenda"
-                          aria-label="Linguaggi usati nel progetto"
-                        ></ul>
-                      </div>
-                    </div>
-                  </div>
+            <div class="schede" role="tablist" aria-label="Progetti">
+              <button
+                type="button"
+                class="scheda"
+                role="tab"
+                id="scheda-academy"
+                aria-controls="academy"
+                aria-selected="true"
+              >
+                Academy aziendale
+              </button>
+              <button
+                type="button"
+                class="scheda"
+                role="tab"
+                id="scheda-omnis"
+                aria-controls="omnis"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Omnis Scuola
+              </button>
+              <button
+                type="button"
+                class="scheda"
+                role="tab"
+                id="scheda-permessi"
+                aria-controls="permessi"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                App Permessi
+              </button>
+            </div>
+            <div class="interno">
+              <div
+                class="progetto aperto"
+                role="tabpanel"
+                id="academy"
+                aria-labelledby="scheda-academy"
+              >
+                <div class="descrizione">
+                  <p>
+                    App full-stack per gestire i corsi interni di
+                    un’azienda: i referenti li assegnano e ne seguono le
+                    statistiche, i dipendenti li completano. Frontend in
+                    React, API REST in Node.js ed Express, database
+                    PostgreSQL in Docker.
+                  </p>
+                  <a
+                    class="bottone"
+                    href="https://github.com/MatteoBraida-ITS/Academy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Vai al progetto</span>
+                    <span class="freccia">
+                      <svg aria-hidden="true">
+                        <use href="#freccia" />
+                      </svg>
+                    </span>
+                  </a>
                 </div>
-              </article>
-              <article class="schermo progetto">
-                <div class="interno">
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded="false"
-                      aria-controls="omnis"
-                    >
-                      Omnis Scuola
-                    </button>
-                  </h3>
-                  <div class="corpo" id="omnis">
-                    <div class="contenuto">
-                      <div class="descrizione">
-                        <p class="stato">In sviluppo</p>
-                        <p>
-                          Piattaforma web per riunire materiale didattico,
-                          verifiche e voti di una scuola. Per ora ci sono gli
-                          utenti con i loro ruoli e la prima dashboard. Frontend
-                          in React, backend in Django, database PostgreSQL in
-                          Docker.
-                        </p>
-                        <a
-                          class="bottone"
-                          href="https://github.com/MatteoBraida-ITS/Omnis-Scuola"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>Vai al progetto</span>
-                          <span class="freccia">
-                            <svg aria-hidden="true">
-                              <use href="#freccia" />
-                            </svg>
-                          </span>
-                        </a>
-                      </div>
-                      <div
-                        class="linguaggi"
-                        data-repo="MatteoBraida-ITS/Omnis-Scuola"
-                      >
-                        <div class="matrice" aria-hidden="true"></div>
-                        <ul
-                          class="legenda"
-                          aria-label="Linguaggi usati nel progetto"
-                        ></ul>
-                      </div>
-                    </div>
-                  </div>
+                <div
+                  class="linguaggi"
+                  data-repo="MatteoBraida-ITS/Academy"
+                >
+                  <div class="matrice" aria-hidden="true"></div>
+                  <ul
+                    class="legenda"
+                    aria-label="Linguaggi usati nel progetto"
+                  ></ul>
                 </div>
-              </article>
-              <article class="schermo progetto">
-                <div class="interno">
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded="false"
-                      aria-controls="permessi"
-                    >
-                      App Permessi
-                    </button>
-                  </h3>
-                  <div class="corpo" id="permessi">
-                    <div class="contenuto">
-                      <div class="descrizione">
-                        <p>
-                          App full-stack per ferie e permessi di lavoro: i
-                          dipendenti inviano le richieste, i responsabili le
-                          approvano o le rifiutano. Frontend in React, API REST
-                          in Node.js ed Express, database PostgreSQL in Docker.
-                        </p>
-                        <a
-                          class="bottone"
-                          href="https://github.com/MatteoBraida-ITS/app-permessi"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>Vai al progetto</span>
-                          <span class="freccia">
-                            <svg aria-hidden="true">
-                              <use href="#freccia" />
-                            </svg>
-                          </span>
-                        </a>
-                      </div>
-                      <div
-                        class="linguaggi"
-                        data-repo="MatteoBraida-ITS/app-permessi"
-                      >
-                        <div class="matrice" aria-hidden="true"></div>
-                        <ul
-                          class="legenda"
-                          aria-label="Linguaggi usati nel progetto"
-                        ></ul>
-                      </div>
-                    </div>
-                  </div>
+              </div>
+              <div
+                class="progetto"
+                role="tabpanel"
+                id="omnis"
+                aria-labelledby="scheda-omnis"
+              >
+                <div class="descrizione">
+                  <p class="stato">In sviluppo</p>
+                  <p>
+                    Piattaforma web per riunire materiale didattico,
+                    verifiche e voti di una scuola. Per ora ci sono gli
+                    utenti con i loro ruoli e la prima dashboard. Frontend
+                    in React, backend in Django, database PostgreSQL in
+                    Docker.
+                  </p>
+                  <a
+                    class="bottone"
+                    href="https://github.com/MatteoBraida-ITS/Omnis-Scuola"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Vai al progetto</span>
+                    <span class="freccia">
+                      <svg aria-hidden="true">
+                        <use href="#freccia" />
+                      </svg>
+                    </span>
+                  </a>
                 </div>
-              </article>
+                <div
+                  class="linguaggi"
+                  data-repo="MatteoBraida-ITS/Omnis-Scuola"
+                >
+                  <div class="matrice" aria-hidden="true"></div>
+                  <ul
+                    class="legenda"
+                    aria-label="Linguaggi usati nel progetto"
+                  ></ul>
+                </div>
+              </div>
+              <div
+                class="progetto"
+                role="tabpanel"
+                id="permessi"
+                aria-labelledby="scheda-permessi"
+              >
+                <div class="descrizione">
+                  <p>
+                    App full-stack per ferie e permessi di lavoro: i
+                    dipendenti inviano le richieste, i responsabili le
+                    approvano o le rifiutano. Frontend in React, API REST
+                    in Node.js ed Express, database PostgreSQL in Docker.
+                  </p>
+                  <a
+                    class="bottone"
+                    href="https://github.com/MatteoBraida-ITS/app-permessi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Vai al progetto</span>
+                    <span class="freccia">
+                      <svg aria-hidden="true">
+                        <use href="#freccia" />
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+                <div
+                  class="linguaggi"
+                  data-repo="MatteoBraida-ITS/app-permessi"
+                >
+                  <div class="matrice" aria-hidden="true"></div>
+                  <ul
+                    class="legenda"
+                    aria-label="Linguaggi usati nel progetto"
+                  ></ul>
+                </div>
+              </div>
             </div>
           </div>
         </section>

@@ -9,6 +9,7 @@ import { mostraLinguaggi } from "./linguaggi.js";
 import { attivaProgetti } from "./progetti.js";
 import { attivaLogo } from "./logo.js";
 import { attivaMenu } from "./menu.js";
+import { attivaLinguette } from "./linguette.js";
 import { attivaFogli } from "./fogli.js";
 import { attivaClick } from "./click.js";
 import { attivaLettere } from "./lettere.js";
@@ -54,10 +55,13 @@ gsap.matchMedia().add(MOVIMENTO, () => {
     });
   });
 
-  gsap
-    .timeline({ scrollTrigger: comparsa(".progetti") })
-    .from(".progetti", { y: SALITA, duration: 0.8, ease: "power3.out" })
-    .from(".progetto", { opacity: 0, duration: 0.5, stagger: 0.15 }, 0);
+  gsap.from(".progetti", {
+    y: SALITA,
+    opacity: 0,
+    duration: 0.8,
+    ease: "power3.out",
+    scrollTrigger: comparsa(".progetti"),
+  });
 
   gsap.utils.toArray(".gruppo").forEach((gruppo) => {
     gsap.from(gruppo.querySelectorAll("h3, li"), {
@@ -88,6 +92,8 @@ gsap.matchMedia().add(MOVIMENTO, attivaFogli);
 gsap.matchMedia().add(MOVIMENTO, attivaClick);
 
 gsap.matchMedia().add(MOUSE, attivaLettere);
+
+attivaLinguette();
 
 attivaLogo();
 
