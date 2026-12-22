@@ -4,413 +4,261 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#27282a" />
     <title>Matteo Braida - Web Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Handjet:ELGR,ELSH,wght@1,0..16,100..900&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-    />
-    <link rel="stylesheet" href="css/main.css" />
   </head>
-  <body class="has-grid">
-    <header>
-      <div class="container">
-        <div class="header-brand">
-          <div class="header-logo">
-            <a href="#hero" class="logo">MB</a>
-          </div>
-          <div class="header-links">
-            <nav aria-label="Navigazione principale" id="nav-drawer">
-              <ul role="list">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#projects">Progetti</a></li>
-                <li><a href="#skills">Skills</a></li>
-              </ul>
-            </nav>
-          </div>
-          <div class="navBtn-container">
-            <a href="mailto:braida97@gmail.com" class="header-contact-btn"
-              >Contattami!</a
-            >
-            <button id="darkMode-Btn">
-              <svg
-                id="sun"
-                width="24"
-                height="24"
-                viewBox="0 0 512 512"
-                fill="currentColor"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g>
-                  <path
-                    class="st0"
-                    d="M256,118.125c-76.156,0-137.875,61.719-137.875,137.875S179.844,393.875,256,393.875
-		S393.875,332.156,393.875,256S332.156,118.125,256,118.125z"
-                  />
-                  <rect
-                    x="235.906"
-                    class="st0"
-                    width="40.156"
-                    height="77.297"
-                  />
-                  <rect
-                    x="235.906"
-                    y="434.703"
-                    class="st0"
-                    width="40.156"
-                    height="77.297"
-                  />
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="freccia" viewBox="0 0 7 7" shape-rendering="crispEdges">
+        <path
+          fill="currentColor"
+          d="M2 0h5v5h-1v-3h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h-3z"
+        />
+      </symbol>
+    </svg>
+    <a class="salta" href="#progetti">Vai ai progetti</a>
+    <div class="pannello">
+      <header>
+        <a
+          class="logo"
+          href="#home"
+          aria-label="Matteo Braida, torna all'inizio"
+        >
+          <span class="tassello" aria-hidden="true">
+            <span>M</span>
+            <span class="resto">atteo</span>
+            <span class="cognome">
+              <span>B</span>
+              <span class="resto">raida</span>
+            </span>
+          </span>
+        </a>
+        <nav aria-label="Navigazione principale">
+          <a href="#progetti">Progetti</a>
+          <a href="#skills">Skills</a>
+          <a href="#contatti">Contatti</a>
+        </nav>
+      </header>
 
-                  <rect
-                    x="63.657"
-                    y="82.229"
-                    transform="matrix(0.7071 0.7071 -0.7071 0.7071 102.3047 -42.376)"
-                    class="st0"
-                    width="77.296"
-                    height="40.15"
-                  />
-                  <polygon
-                    class="st0"
-                    points="368.156,396.547 422.828,451.219 451.219,422.813 396.563,368.156 	"
-                  />
-                  <rect
-                    y="235.906"
-                    class="st0"
-                    width="77.281"
-                    height="40.156"
-                  />
-                  <polygon
-                    class="st0"
-                    points="434.688,235.922 434.688,276.078 512,276.063 512,235.906 	"
-                  />
-                  <polygon
-                    class="st0"
-                    points="60.781,422.813 89.156,451.219 143.813,396.547 115.438,368.156 	"
-                  />
-                  <polygon
-                    class="st0"
-                    points="451.219,89.156 422.813,60.781 368.156,115.438 396.563,143.844 	"
-                  />
-                </g>
-              </svg>
-              <svg
-                id="moon"
-                width="24"
-                height="24"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <g transform="translate(-260, -2599)">
-                  <g transform="translate(56, 160)">
-                    <path
-                      fill-rule="evenodd"
-                      d="M213.978454,2456.99569 C210.914867,2456.99569 208.250138,2455.26697 206.900236,2452.73453
-  C213.101568,2453.26066 218.261663,2448.1176 217.735531,2441.90024 C220.266974,2443.25014 221.995691,2445.91487
-  221.995691,2448.97845 C221.995691,2453.39896 218.398958,2456.99569 213.978454,2456.99569 M214.834294,2439
-  C218.520218,2445.91687 210.972992,2453.55028 204,2449.83429 C204.429924,2454.90419 208.683069,2459 213.978454,2459
-  C219.513354,2459 224,2454.51335 224,2448.97845 C224,2443.68006 219.901188,2439.42992 214.834294,2439"
-                    />
-                  </g>
-                </g>
-              </svg>
-            </button>
-            <button
-              id="menu-button"
-              aria-expanded="false"
-              aria-controls="nav-drawer"
-              aria-label="Menu"
-            >
-              <span></span>
-              <span></span>
-              <span></span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
-    <div class="paper-bg">
       <main>
-        <section id="hero" class="has-grid">
-          <div class="hero-inner">
-            <div class="hero-left">
-              <div class="hero-photo-wrap">
-                <img
-                  src="assets/images/PXL_20250504_160419052.jpg"
-                  alt="Matteo Braida"
-                  class="hero-photo"
-                />
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 200 200"
-                  width="200"
-                  height="200"
-                  class="hero-sparkle"
-                  aria-hidden="true"
-                >
-                  <path
-                    fill="currentColor"
-                    d="M195 100c-87.305 4.275-90.725 7.695-95 95-4.275-87.305-7.695-90.725-95-95 87.305-4.275 90.725-7.695 95-95 4.275 87.305 7.695
-  90.725 95 95"
-                  />
-                </svg>
-              </div>
-            </div>
-            <div class="hero-right">
-              <div class="hero-name-wrap">
-                <h1 class="name">Matteo<br />Braida</h1>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 200 200"
-                  class="hero-starburst"
-                  aria-hidden="true"
-                >
-                  <path
-                    fill="currentColor"
-                    d="m100 5 17.211 30.766L147.5 17.728l-.477 35.25 35.249-.478-18.038 30.289L195 100l-30.766 17.211 18.038 30.289-35.249-.477.477 35.249-30.289-18.038L100 195l-17.211-30.766L52.5 182.272l.477-35.249-35.25.477 18.039-30.289L5 100l30.766-17.211L17.728 52.5l35.25.477-.478-35.25 30.289 18.039z"
-                  />
-                </svg>
-              </div>
-              <div id="hero-tagline">
-                <p class="tagline">
-                  Ciao! sono Matteo, sviluppatore web in formazione, e ogni
-                  progetto che costruisco è un passo in quella direzione.
-                </p>
-              </div>
-            </div>
-          </div>
+        <section id="home" class="hero">
+          <h1>
+            <span class="riga">Matteo</span>
+            <span class="riga">Braida</span>
+          </h1>
+          <p class="intro">
+            Ciao! Sono Matteo, sviluppatore web in formazione, e ogni progetto
+            che costruisco è un passo in quella direzione.
+          </p>
         </section>
 
-        <section id="projects" class="has-grid">
-          <h2 class="section-title" data-text="I miei progetti">
-            I miei progetti
-          </h2>
-          <div class="projects-carousel">
-            <div class="project-slide">
-              <div class="project-stack">
-                <div class="project-card">
-                  <div class="project-card-header">
-                    <h3 class="project-name">Mini JSON-Placeholder</h3>
-                    <a
-                      href="https://github.com/MatteoBraida-ITS/mini-jsonplaceholde-full-stack"
-                      class="project-link"
-                      aria-label="Repository GitHub di Mini JSON-Placeholder"
-                      target="_blank"
-                      rel="noopener noreferrer"
+        <section id="progetti">
+          <h2>I miei progetti</h2>
+
+          <div class="progetti">
+            <div class="fila">
+              <article class="schermo progetto aperto">
+                <div class="interno">
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded="true"
+                      aria-controls="academy"
                     >
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        xmlns="http://www.w3.org/2000/svg"
+                      Academy aziendale
+                    </button>
+                  </h3>
+                  <div class="corpo" id="academy">
+                    <div class="contenuto">
+                      <div class="descrizione">
+                        <p>
+                          App full-stack per gestire i corsi interni di
+                          un’azienda: i referenti li assegnano e ne seguono le
+                          statistiche, i dipendenti li completano. Frontend in
+                          React, API REST in Node.js ed Express, database
+                          PostgreSQL in Docker.
+                        </p>
+                        <a
+                          class="bottone"
+                          href="https://github.com/MatteoBraida-ITS/Academy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>Apri il repository</span>
+                          <span class="freccia">
+                            <svg aria-hidden="true">
+                              <use href="#freccia" />
+                            </svg>
+                          </span>
+                        </a>
+                      </div>
+                      <div
+                        class="linguaggi"
+                        data-repo="MatteoBraida-ITS/Academy"
                       >
-                        <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          d="M12.026 2c-5.509 0-9.974 4.465-9.974 9.974 0 4.406 2.857 8.145 6.821 9.465.499.09.679-.217.679-.481 0-.237-.008-.865-.011-1.696-2.775.602-3.361-1.338-3.361-1.338-.452-1.152-1.107-1.459-1.107-1.459-.905-.619.069-.605.069-.605 1.002.07 1.527 1.028 1.527 1.028.89 1.524 2.336 1.084 2.902.829.091-.645.351-1.085.635-1.334-2.214-.251-4.542-1.107-4.542-4.93 0-1.087.389-1.979 1.024-2.675-.101-.253-.446-1.268.099-2.64 0 0 .837-.269 2.742 1.021a9.582 9.582 0 0 1 2.496-.336 9.554 9.554 0 0 1 2.496.336c1.906-1.291 2.742-1.021 2.742-1.021.545 1.372.203 2.387.099 2.64.64.696 1.024 1.587 1.024 2.675 0 3.833-2.33 4.675-4.552 4.922.355.308.675.916.675 1.846 0 1.334-.012 2.41-.012 2.737 0 .267.178.577.687.479C19.146 20.115 22 16.379 22 11.974 22 6.465 17.535 2 12.026 2z"
-                        />
-                      </svg>
-                    </a>
+                        <div class="matrice" aria-hidden="true"></div>
+                        <ul
+                          class="legenda"
+                          aria-label="Linguaggi usati nel progetto"
+                        ></ul>
+                      </div>
+                    </div>
                   </div>
-                  <hr class="project-divider" />
-                  <p class="project-desc">
-                    Clone full-stack di JSONPlaceholder con API REST in Node.js,
-                    frontend in Vue.js e deploy containerizzato con Docker
-                    Compose.
-                  </p>
                 </div>
-              </div>
-              <div
-                class="project-stack"
-                data-repo="MatteoBraida-ITS/mini-jsonplaceholde-full-stack"
-              >
-                <div class="project-card">
-                  <h4 class="project-name">Languages</h4>
-                  <hr class="project-divider" />
-                  <div class="project-langs"></div>
-                </div>
-              </div>
-            </div>
-            <div class="project-slide">
-              <div class="project-stack">
-                <div class="project-card">
-                  <div class="project-card-header">
-                    <h3 class="project-name">Coming soon...</h3>
+              </article>
+              <article class="schermo progetto">
+                <div class="interno">
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="omnis"
+                    >
+                      Omnis Scuola
+                    </button>
+                  </h3>
+                  <div class="corpo" id="omnis">
+                    <div class="contenuto">
+                      <div class="descrizione">
+                        <p class="stato">In sviluppo</p>
+                        <p>
+                          Piattaforma web per riunire materiale didattico,
+                          verifiche e voti di una scuola. Per ora ci sono gli
+                          utenti con i loro ruoli e la prima dashboard. Frontend
+                          in React, backend in Django, database PostgreSQL in
+                          Docker.
+                        </p>
+                        <a
+                          class="bottone"
+                          href="https://github.com/MatteoBraida-ITS/Omnis-Scuola"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>Apri il repository</span>
+                          <span class="freccia">
+                            <svg aria-hidden="true">
+                              <use href="#freccia" />
+                            </svg>
+                          </span>
+                        </a>
+                      </div>
+                      <div
+                        class="linguaggi"
+                        data-repo="MatteoBraida-ITS/Omnis-Scuola"
+                      >
+                        <div class="matrice" aria-hidden="true"></div>
+                        <ul
+                          class="legenda"
+                          aria-label="Linguaggi usati nel progetto"
+                        ></ul>
+                      </div>
+                    </div>
                   </div>
-                  <hr class="project-divider" />
-                  <p class="project-desc">Coming soon...</p>
                 </div>
-              </div>
-            </div>
-
-            <div class="project-slide">
-              <div class="project-stack">
-                <div class="project-card">
-                  <div class="project-card-header">
-                    <h3 class="project-name">Coming soon...</h3>
+              </article>
+              <article class="schermo progetto">
+                <div class="interno">
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="permessi"
+                    >
+                      App Permessi
+                    </button>
+                  </h3>
+                  <div class="corpo" id="permessi">
+                    <div class="contenuto">
+                      <div class="descrizione">
+                        <p>
+                          App full-stack per ferie e permessi di lavoro: i
+                          dipendenti inviano le richieste, i responsabili le
+                          approvano o le rifiutano. Frontend in React, API REST
+                          in Node.js ed Express, database PostgreSQL in Docker.
+                        </p>
+                        <a
+                          class="bottone"
+                          href="https://github.com/MatteoBraida-ITS/app-permessi"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>Apri il repository</span>
+                          <span class="freccia">
+                            <svg aria-hidden="true">
+                              <use href="#freccia" />
+                            </svg>
+                          </span>
+                        </a>
+                      </div>
+                      <div
+                        class="linguaggi"
+                        data-repo="MatteoBraida-ITS/app-permessi"
+                      >
+                        <div class="matrice" aria-hidden="true"></div>
+                        <ul
+                          class="legenda"
+                          aria-label="Linguaggi usati nel progetto"
+                        ></ul>
+                      </div>
+                    </div>
                   </div>
-                  <hr class="project-divider" />
-                  <p class="project-desc">Coming soon...</p>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
         </section>
 
-        <section id="skills" class="has-grid">
-          <h2 class="section-title" data-text="Skills">Skills</h2>
-          <div class="skills-inner">
-            <div class="skills-row">
-              <span class="skills-row-label">Frontend</span>
-              <div class="skills-tags">
-                <div class="skill-tag">
-                  <i class="devicon-html5-plain colored"></i><span>HTML</span>
-                </div>
-                <div class="skill-tag">
-                  <i class="devicon-css3-plain colored"></i><span>CSS</span>
-                </div>
-                <div class="skill-tag">
-                  <i class="devicon-javascript-plain colored"></i
-                  ><span>JS</span>
-                </div>
-                <div class="skill-tag">
-                  <i class="devicon-react-original colored"></i
-                  ><span>React</span>
-                </div>
-              </div>
-            </div>
-            <div class="skills-row">
-              <span class="skills-row-label">Backend</span>
-              <div class="skills-tags">
-                <div class="skill-tag">
-                  <i class="devicon-nodejs-plain colored"></i
-                  ><span>Node.js</span>
-                </div>
-                <div class="skill-tag">
-                  <svg
-                    class="skill-icon-svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <ellipse cx="12" cy="5" rx="9" ry="3" />
-                    <path d="M21 5v14c0 1.66-4.03 3-9 3s-9-1.34-9-3V5" />
-                    <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
-                  </svg>
-                  <span>SQL</span>
-                </div>
-                <div class="skill-tag">
-                  <svg
-                    class="skill-icon-svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M4 12h16" />
-                    <path d="M14 6l6 6-6 6" />
-                    <path d="M10 18l-6-6 6-6" />
-                  </svg>
-                  <span>REST API</span>
-                </div>
-              </div>
-            </div>
-            <div class="skills-row">
-              <span class="skills-row-label">Tools</span>
-              <div class="skills-tags">
-                <div class="skill-tag">
-                  <i class="devicon-docker-plain colored"></i
-                  ><span>Docker</span>
-                </div>
-              </div>
-            </div>
+        <section id="skills">
+          <h2>Skills</h2>
+          <div class="gruppo">
+            <h3>Frontend</h3>
+            <ul>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JS</li>
+              <li>React</li>
+            </ul>
+          </div>
+          <div class="gruppo">
+            <h3>Backend</h3>
+            <ul>
+              <li>Node.js</li>
+              <li>PostgreSQL</li>
+              <li>REST API</li>
+            </ul>
+          </div>
+          <div class="gruppo">
+            <h3>Tools</h3>
+            <ul>
+              <li>Docker</li>
+            </ul>
           </div>
         </section>
       </main>
-      <footer>
-        <div class="footer-links">
-          <div class="quick-links">
-            <h3>Link veloci</h3>
-            <ul role="list">
-              <li><a href="#hero">Home</a></li>
-              <li><a href="#projects">Progetti</a></li>
-              <li><a href="#skills">Skills</a></li>
-            </ul>
-          </div>
-          <div class="footer-contact-links">
-            <h3>Contattami!</h3>
-            <div class="social-links">
-              <a target="_blank" href="https://github.com/MatteoBraida-ITS">
-                <svg
-                  width="40px"
-                  height="40px"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M12.026 2c-5.509 0-9.974 4.465-9.974 9.974 0 4.406 2.857 8.145 6.821 9.465.499.09.679-.217.679-.481 0-.237-.008-.865-.011-1.696-2.775.602-3.361-1.338-3.361-1.338-.452-1.152-1.107-1.459-1.107-1.459-.905-.619.069-.605.069-.605 1.002.07 1.527 1.028 1.527 1.028.89 1.524 2.336 1.084 2.902.829.091-.645.351-1.085.635-1.334-2.214-.251-4.542-1.107-4.542-4.93 0-1.087.389-1.979 1.024-2.675-.101-.253-.446-1.268.099-2.64 0 0 .837-.269 2.742 1.021a9.582 9.582 0 0 1 2.496-.336 9.554 9.554 0 0 1 2.496.336c1.906-1.291 2.742-1.021 2.742-1.021.545 1.372.203 2.387.099 2.64.64.696 1.024 1.587 1.024 2.675 0 3.833-2.33 4.675-4.552 4.922.355.308.675.916.675 1.846 0 1.334-.012 2.41-.012 2.737 0 .267.178.577.687.479C19.146 20.115 22 16.379 22 11.974 22 6.465 17.535 2 12.026 2z"
-                  />
-                </svg>
-              </a>
-              <a target="_blank" href="">
-                <svg
-                  width="30px"
-                  height="30px"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <g
-                    id="Page-1"
-                    stroke="none"
-                    stroke-width="1"
-                    fill="none"
-                    fill-rule="evenodd"
-                  >
-                    <g
-                      id="Dribbble-Light-Preview"
-                      transform="translate(-180.000000, -7479.000000)"
-                      fill="currentColor"
-                    >
-                      <g
-                        id="icons"
-                        transform="translate(56.000000, 160.000000)"
-                      >
-                        <path
-                          d="M144,7339 L140,7339 L140,7332.001 C140,7330.081 139.153,7329.01 137.634,7329.01 C135.981,7329.01 135,7330.126 135,7332.001 L135,7339 L131,7339 L131,7326 L135,7326 L135,7327.462 C135,7327.462 136.255,7325.26 139.083,7325.26 C141.912,7325.26 144,7326.986 144,7330.558 L144,7339 L144,7339 Z M126.442,7323.921 C125.093,7323.921 124,7322.819 124,7321.46 C124,7320.102 125.093,7319 126.442,7319 C127.79,7319 128.883,7320.102 128.883,7321.46 C128.884,7322.819 127.79,7323.921 126.442,7323.921 L126.442,7323.921 Z M124,7339 L129,7339 L129,7326 L124,7326 L124,7339 Z"
-                          id="linkedin-[#161]"
-                        ></path>
-                      </g>
-                    </g>
-                  </g>
-                </svg>
-              </a>
-            </div>
-          </div>
+
+      <footer id="contatti">
+        <h2>Contattami!</h2>
+        <div class="recapiti">
+          <a class="mail" href="mailto:braida97@gmail.com">
+            braida97@gmail.com
+          </a>
+          <a
+            href="https://github.com/MatteoBraida-ITS"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
         </div>
-        <hr class="footer-divider" />
-        <p>&copy; 2026 Braida Matteo | Built with &#9825;</p>
+        <small>© 2026 Braida Matteo</small>
       </footer>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/TextPlugin.min.js"></script>
-    <script src="js/main.js"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -1,2 +1,7 @@
 .claude/
 assets/design/
+.DS_Store
+node_modules/
+dist/
+.vercel/
+*.local
