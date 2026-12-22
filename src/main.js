@@ -3,100 +3,22 @@ import "lenis/dist/lenis.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { Draggable } from "gsap/Draggable";
 import Lenis from "lenis";
 import { mostraLinguaggi } from "./linguaggi.js";
 import { attivaProgetti } from "./progetti.js";
 import { attivaLogo } from "./logo.js";
 import { attivaMenu } from "./menu.js";
+import { attivaFogli } from "./fogli.js";
+import { attivaClick } from "./click.js";
+import { attivaLettere } from "./lettere.js";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger, SplitText, Draggable);
 
 const MOVIMENTO = "(prefers-reduced-motion: no-preference)";
+const MOUSE = "(hover: hover) and (pointer: fine)";
 
 const SALITA = 90;
-const RIPOSO = { "--peso": 500, "--forma": 2 };
-const RAGGIO = 320;
-
-gsap.matchMedia().add(MOVIMENTO, () => {
-  const { chars } = SplitText.create(".riga", {
-    type: "chars",
-    charsClass: "lettera",
-  });
-
-  const hero = document.querySelector(".hero");
-  const livelli = chars.map(() => 0);
-  const animazioni = [];
-  let pronto = false;
-  let ultimoScroll = -Infinity;
-
-  gsap
-    .timeline({ onComplete: () => (pronto = true) })
-    .fromTo(
-      chars,
-      { "--peso": 100, "--forma": 14, opacity: 0 },
-      {
-        ...RIPOSO,
-        opacity: 1,
-        duration: 0.9,
-        stagger: 0.07,
-        ease: "power3.out",
-      },
-    )
-    .from(".intro", { y: 24, opacity: 0, duration: 0.6 }, "-=0.5");
-
-  function reagisci(e) {
-    if (
-      !pronto ||
-      performance.now() - ultimoScroll < 200 ||
-      hero.getBoundingClientRect().bottom < 0
-    )
-      return;
-    chars.forEach((lettera, i) => {
-      const r = lettera.getBoundingClientRect();
-      const distanza = Math.hypot(
-        e.clientX - (r.left + r.width / 2),
-        e.clientY - (r.top + r.height / 2),
-      );
-      const forza = Math.round(Math.max(0, 1 - distanza / RAGGIO) * 6) / 6;
-      if (forza === livelli[i]) return;
-      livelli[i] = forza;
-      animazioni[i]?.kill();
-      animazioni[i] = gsap.to(lettera, {
-        "--peso": 500 + forza * 400,
-        "--forma": 2 + forza * 12,
-        duration: 0.4,
-      });
-    });
-  }
-
-  function torna() {
-    if (!pronto) return;
-    livelli.fill(0);
-    chars.forEach((lettera, i) => {
-      animazioni[i]?.kill();
-      animazioni[i] = gsap.to(lettera, { ...RIPOSO, duration: 0.8 });
-    });
-  }
-
-  function ferma() {
-    ultimoScroll = performance.now();
-    if (!pronto) return;
-    animazioni.forEach((a) => a?.kill());
-    livelli.fill(-1);
-  }
-
-  window.addEventListener("wheel", ferma, { passive: true });
-  window.addEventListener("scroll", ferma, { passive: true });
-  window.addEventListener("pointermove", reagisci);
-  document.documentElement.addEventListener("pointerleave", torna);
-
-  return () => {
-    window.removeEventListener("wheel", ferma);
-    window.removeEventListener("scroll", ferma);
-    window.removeEventListener("pointermove", reagisci);
-    document.documentElement.removeEventListener("pointerleave", torna);
-  };
-});
 
 gsap.matchMedia().add(MOVIMENTO, () => {
   const lenis = new Lenis({ anchors: true });
@@ -155,11 +77,17 @@ gsap.matchMedia().add(MOVIMENTO, () => {
     delay: 0.4,
     ease: "power3.out",
     stagger: 0.12,
-    scrollTrigger: comparsa("#contatti h2"),
+    scrollTrigger: comparsa(".contatti h2"),
   });
 });
 
 gsap.matchMedia().add(MOVIMENTO, attivaMenu);
+
+gsap.matchMedia().add(MOVIMENTO, attivaFogli);
+
+gsap.matchMedia().add(MOVIMENTO, attivaClick);
+
+gsap.matchMedia().add(MOUSE, attivaLettere);
 
 attivaLogo();
 
